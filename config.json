@@ -1,29 +1,12 @@
-
 {
     "config": {
         "highscore_filename": "highscores.json",
-
         "lives": 3,
         "pacgum": 42,
-
         "points_per_pacgum": 10,
         "points_per_super_pacgum": 50,
         "points_per_ghost": 200,
-
         "seed": 42,
-        "level_max_time": 90,
-
-        "levels": [
-            {"level": 1, "width": 800, "height": 600},
-            {"level": 2, "width": 800, "height": 600},
-            {"level": 3, "width": 800, "height": 600},
-            {"level": 4, "width": 800, "height": 600},
-            {"level": 5, "width": 800, "height": 600},
-            {"level": 6, "width": 800, "height": 600},
-            {"level": 7, "width": 800, "height": 600},
-            {"level": 8, "width": 800, "height": 600},
-            {"level": 9, "width": 800, "height": 600},
-            {"level": 10, "width": 800, "height": 600}
-        ]
+        "level_max_time": 90
     }
 }
