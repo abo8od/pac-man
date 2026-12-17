@@ -1,12 +1,14 @@
 import json
+from config.validator import validate_config
 
 def load_config(filename):
     with open(filename, "r") as f:
         content = f.read()
 
     cleaned_content = remove_comments(content)
+    data = json.loads(cleaned_content)
 
-    return json.loads(cleaned_content)
+    return validate_config(data)
 
 def remove_comments(content):
     result = []
@@ -44,6 +46,11 @@ def remove_comments(content):
             while i < len(content) and content[i:i + 2] != '*/':
                 i += 1
             i += 2
+
+        # Handle # single-line comments
+        elif content[i] == '#':
+            while i < len(content) and content[i] != '\n':
+                i += 1
 
         else:
             result.append(content[i])
