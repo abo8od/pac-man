@@ -1,169 +1,105 @@
+"""Check config values and replace bad ones with safe defaults."""
 
-DEFAULT_CONFIG = {
+from typing import Any
+
+DEFAULT_CONFIG: dict[str, Any] = {
     "highscore_filename": "highscores.json",
     "lives": 3,
-    "pacgum": 42,
+    "pacgum": 150,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "points_per_ghost": 200,
     "seed": 42,
-    "level_max_time": 90,
-    "levels": [
-        {"level": i, "width": 800, "height": 600}
-        for i in range(1, 11)
-    ]
+    "level_max_time": 90
+}
+
+# Allowed (min, max) for each number. None means no maximum.
+INT_LIMITS: dict[str, tuple[int, int | None]] = {
+    "lives": (1, 13),
+    "pacgum": (1, None),
+    "points_per_pacgum": (0, None),
+    "points_per_super_pacgum": (0, None),
+    "points_per_ghost": (0, None),
+    "seed": (1, None),  # the generator treats 0 as "random"
+    "level_max_time": (1, 300)
 }
 
 
-def warn(key, message):
-    print(f"Config warning: '{key}' {message}")
+def warn(key: str, message: str) -> None:
+    """Print a config warning and the default used instead.
+
+    Args:
+        key: Name of the setting.
+        message: What is wrong with it.
+    """
+    print(f"Config warning: '{key}' {message}. "
+          f"Using default: {DEFAULT_CONFIG[key]}")
 
 
-def validate_int(value, key, default, minimum):
+def validate_int(key: str, value: Any) -> int:
+    """Check that a value is an integer inside its limits.
+
+    Args:
+        key: Name of the setting.
+        value: Value read from the file.
+
+    Returns:
+        The value, or the default if it is not valid.
+    """
+    default: int = DEFAULT_CONFIG[key]
+    minimum, maximum = INT_LIMITS[key]
+
+    # In Python, True and False also count as integers
     if isinstance(value, bool) or not isinstance(value, int):
-        warn(key, f"must be an integer. Using default: {default}")
+        warn(key, "must be an integer")
         return default
-
     if value < minimum:
-        warn(key, f"must be at least {minimum}. Using default: {default}")
+        warn(key, f"must be at least {minimum}")
         return default
-
+    if maximum is not None and value > maximum:
+        warn(key, f"must be at most {maximum}")
+        return default
     return value
 
 
-def validate_string(value, key, default):
-    if not isinstance(value, str) or not value.strip():
-        warn(key, f"must be a non-empty string. Using default: {default}")
-        return default
+def validate_string(key: str, value: Any) -> str:
+    """Check that a value is a non-empty string.
 
+    Args:
+        key: Name of the setting.
+        value: Value read from the file.
+
+    Returns:
+        The value without outer spaces, or the default if not valid.
+    """
+    default: str = DEFAULT_CONFIG[key]
+    if not isinstance(value, str) or not value.strip():
+        warn(key, "must be a non-empty string")
+        return default
     return value.strip()
 
 
-def validate_level(level_data, index):
-    default = DEFAULT_CONFIG["levels"][0]
-    key = f"levels[{index}]"
+def validate_config(data: Any) -> dict[str, Any]:
+    """Check every known setting. Unknown keys are ignored.
 
-    if not isinstance(level_data, dict):
-        warn(key, f"must be an object. Using default level settings.")
-        return {
-            "level": index + 1,
-            "width": default["width"],
-            "height": default["height"]
-        }
+    Args:
+        data: Parsed content of the config file.
 
-    return {
-        "level": validate_int(
-            level_data.get("level"),
-            f"{key}.level",
-            index + 1,
-            1
-        ),
-        "width": validate_int(
-            level_data.get("width"),
-            f"{key}.width",
-            default["width"],
-            1
-        ),
-        "height": validate_int(
-            level_data.get("height"),
-            f"{key}.height",
-            default["height"],
-            1
-        )
-    }
-
-
-def validate_levels(value):
-    if not isinstance(value, list):
-        warn("levels", "must be a list. Using default levels.")
-        return DEFAULT_CONFIG["levels"].copy()
-
-    levels = []
-
-    for index, level_data in enumerate(value):
-        levels.append(validate_level(level_data, index))
-
-    # Ensure the game has at least 10 level definitions.
-    while len(levels) < 10:
-        index = len(levels)
-        levels.append({
-            "level": index + 1,
-            "width": 800,
-            "height": 600
-        })
-
-    return levels
-
-
-def validate_config(data):
+    Returns:
+        A complete and safe set of settings.
+    """
     if not isinstance(data, dict):
-        warn("config", "must be an object. Using default configuration.")
-        return DEFAULT_CONFIG.copy()
+        print("Config error: the file must contain a JSON object. "
+              "Using default settings.")
+        return dict(DEFAULT_CONFIG)
 
-    if not isinstance(data.get("config"), dict):
-        warn("config", "section is missing or invalid. Using default configuration.")
-        return DEFAULT_CONFIG.copy()
-
-    data = data["config"]
-    config = {}
-
-    config["highscore_filename"] = validate_string(
-        data.get("highscore_filename", DEFAULT_CONFIG["highscore_filename"]),
-        "highscore_filename",
-        DEFAULT_CONFIG["highscore_filename"]
-    )
-
-    config["lives"] = validate_int(
-        data.get("lives", DEFAULT_CONFIG["lives"]),
-        "lives",
-        DEFAULT_CONFIG["lives"],
-        1
-    )
-
-    config["pacgum"] = validate_int(
-        data.get("pacgum", DEFAULT_CONFIG["pacgum"]),
-        "pacgum",
-        DEFAULT_CONFIG["pacgum"],
-        1
-    )
-
-    config["points_per_pacgum"] = validate_int(
-        data.get("points_per_pacgum", DEFAULT_CONFIG["points_per_pacgum"]),
-        "points_per_pacgum",
-        DEFAULT_CONFIG["points_per_pacgum"],
-        0
-    )
-
-    config["points_per_super_pacgum"] = validate_int(
-        data.get("points_per_super_pacgum", DEFAULT_CONFIG["points_per_super_pacgum"]),
-        "points_per_super_pacgum",
-        DEFAULT_CONFIG["points_per_super_pacgum"],
-        0
-    )
-
-    config["points_per_ghost"] = validate_int(
-        data.get("points_per_ghost", DEFAULT_CONFIG["points_per_ghost"]),
-        "points_per_ghost",
-        DEFAULT_CONFIG["points_per_ghost"],
-        0
-    )
-
-    config["seed"] = validate_int(
-        data.get("seed", DEFAULT_CONFIG["seed"]),
-        "seed",
-        DEFAULT_CONFIG["seed"],
-        -float("inf")
-    )
-
-    config["level_max_time"] = validate_int(
-        data.get("level_max_time", DEFAULT_CONFIG["level_max_time"]),
-        "level_max_time",
-        DEFAULT_CONFIG["level_max_time"],
-        1
-    )
-
-    config["levels"] = validate_levels(
-        data.get("levels", DEFAULT_CONFIG["levels"])
-    )
-
+    config: dict[str, Any] = {}
+    for key, default in DEFAULT_CONFIG.items():
+        if key not in data:
+            warn(key, "is missing")
+            config[key] = default
+        elif key in INT_LIMITS:
+            config[key] = validate_int(key, data[key])
+        else:
+            config[key] = validate_string(key, data[key])
     return config
