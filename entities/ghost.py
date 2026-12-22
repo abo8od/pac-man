@@ -1,0 +1,162 @@
+"""The ghosts: chase, run away and respawn."""
+
+import random
+import time
+from collections import deque
+from enum import Enum
+
+from entities.entity import DIRECTIONS, Cell, Entity, get_next_cell
+from maze.builder import Grid
+from maze.pacgums import get_corners
+
+
+class GhostState(Enum):
+    """What a ghost is doing."""
+
+    CHASING = "chasing"
+    ESCAPING = "escaping"  # blue, can be eaten
+    RESPAWNING = "respawning"  # eaten, waiting in its corner
+
+
+class Ghost(Entity):
+    """A ghost that moves by itself.
+
+    A hunter follows the shortest path to the player. The others move
+    at random. All of them run away when they are edible.
+    """
+
+    def __init__(self, grid: Grid, start: Cell, is_hunter: bool,
+                 level: int) -> None:
+        """Place the ghost in its corner.
+
+        Args:
+            grid: The maze.
+            start: Its corner.
+            is_hunter: True to follow the player.
+            level: Higher levels give shorter timers.
+        """
+        super().__init__(grid, start)
+        self.is_hunter = is_hunter
+        self.state = GhostState.CHASING
+        self.state_start = 0.0
+
+        # Timers in seconds
+        self.edible_time = max(5, 10 - level * 0.5)
+        self.respawn_time = max(1, (4 if is_hunter else 8) - level * 0.5)
+
+    def update(self, player_cell: Cell) -> None:
+        """Play one turn: check the timers, then move.
+
+        Args:
+            player_cell: Where the player is.
+        """
+        elapsed = time.time() - self.state_start
+        if self.state == GhostState.RESPAWNING:
+            if elapsed >= self.respawn_time:
+                self.state = GhostState.CHASING
+        elif self.state == GhostState.ESCAPING:
+            if elapsed >= self.edible_time:
+                self.state = GhostState.CHASING
+            else:
+                self.run_away(player_cell)
+        else:
+            self.chase(player_cell)
+
+    def make_edible(self) -> None:
+        """Turn blue, unless the ghost is already eaten."""
+        if self.state != GhostState.RESPAWNING:
+            self.state = GhostState.ESCAPING
+            self.state_start = time.time()
+
+    def get_eaten(self) -> None:
+        """Go back to the corner and wait there."""
+        self.state = GhostState.RESPAWNING
+        self.state_start = time.time()
+        self.go_to_start()
+
+    def freeze(self) -> None:
+        """Stay still on the current cell (cheat mode)."""
+        self.previous = self.position
+
+    def get_open_cells(self, cell: Cell) -> list[Cell]:
+        """List the cells next to this one with no wall between.
+
+        Args:
+            cell: Any open cell of the maze.
+
+        Returns:
+            From 1 to 4 cells.
+        """
+        cells = [get_next_cell(self.grid, cell, direction)
+                 for direction in DIRECTIONS]
+        return [next_cell for next_cell in cells if next_cell]
+
+    def chase(self, player_cell: Cell) -> None:
+        """Move toward the player, or at random if not a hunter.
+
+        Args:
+            player_cell: Where the player is.
+        """
+        self.previous = self.position
+        if self.position == player_cell:
+            return
+        if self.is_hunter:
+            self.position = self.find_step_to(player_cell)
+        else:
+            self.position = random.choice(self.get_open_cells(self.position))
+
+    def find_step_to(self, target: Cell) -> Cell:
+        """Find the first step of the shortest path (breadth-first search).
+
+        The search spreads from the ghost one step at a time, so the
+        first path that reaches the target is the shortest.
+
+        Args:
+            target: The cell to reach.
+
+        Returns:
+            The next cell to move to.
+        """
+        visited = {self.position}
+        # Each item: (cell reached, first step taken to get there)
+        queue: deque[tuple[Cell, Cell]] = deque()
+        for cell in self.get_open_cells(self.position):
+            visited.add(cell)
+            queue.append((cell, cell))
+
+        while queue:
+            cell, first_step = queue.popleft()
+            if cell == target:
+                return first_step
+            for next_cell in self.get_open_cells(cell):
+                if next_cell not in visited:
+                    visited.add(next_cell)
+                    queue.append((next_cell, first_step))
+        return self.position
+
+    def run_away(self, player_cell: Cell) -> None:
+        """Move to the open cell farthest from the player.
+
+        Args:
+            player_cell: Where the player is.
+        """
+        self.previous = self.position
+        x, y = player_cell
+        self.position = max(
+            self.get_open_cells(self.position),
+            key=lambda cell: abs(cell[0] - x) + abs(cell[1] - y))
+
+
+def create_ghosts(grid: Grid, level: int) -> list[Ghost]:
+    """Create the 4 ghosts, one in each corner.
+
+    Args:
+        grid: The maze.
+        level: Up to level 5 there is one hunter, then two.
+
+    Returns:
+        The ghosts of the level.
+    """
+    hunters = 1 if level <= 5 else 2
+    return [Ghost(grid, corner, index < hunters, level)
+            for index, corner in enumerate(get_corners(grid))]
