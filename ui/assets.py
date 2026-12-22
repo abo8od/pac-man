@@ -104,6 +104,7 @@ class Assets:
         self.ghosts = [load_image(f"ghosts/{name}.png")
                        for name in GHOST_NAMES]
         self.blue_ghost = load_image("ghosts/blue_ghost.png")
+        self.eyes = load_image("ghosts/eyes.png")
 
         # Menus and screens
         self.background = load_image("menu/game_background.png").convert()

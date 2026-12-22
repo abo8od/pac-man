@@ -11,6 +11,7 @@ FPS = 60  # frames per second
 PLAYER_FRAMES = 12
 PLAYER_BOOST_FRAMES = 9
 GHOST_FRAMES = 30
+EYES_FRAMES = 6  # an eaten ghost running home
 
 # A ghost touches the player closer than this, in cells
 TOUCH_DISTANCE = 0.3

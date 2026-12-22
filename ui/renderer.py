@@ -44,8 +44,7 @@ class LevelRenderer:
         return self.left + x * CELL_SIZE, MAZE_TOP + y * CELL_SIZE
 
     def draw(self, pacgums: list[Pacgum], player: Player,
-             ghosts: list[Ghost], player_progress: float,
-             ghost_progress: float) -> None:
+             ghosts: list[Ghost], player_progress: float) -> None:
         """Draw the whole level.
 
         Args:
@@ -54,12 +53,11 @@ class LevelRenderer:
             ghosts: The ghosts.
             player_progress: How far the player is between two cells,
                 from 0 to 1.
-            ghost_progress: The same for the ghosts.
         """
         self.draw_maze()
         self.draw_pacgums(pacgums)
         self.draw_player(player, player_progress)
-        self.draw_ghosts(ghosts, ghost_progress)
+        self.draw_ghosts(ghosts)
 
     def draw_maze(self) -> None:
         """Draw every cell of the maze."""
@@ -120,19 +118,19 @@ class LevelRenderer:
             image = self.assets.player["L"][0]
         self.draw_sprite(image, player.get_exact_position(progress))
 
-    def draw_ghosts(self, ghosts: list[Ghost], progress: float) -> None:
-        """Draw the ghosts. An eaten ghost stays hidden until it is back.
+    def draw_ghosts(self, ghosts: list[Ghost]) -> None:
+        """Draw the ghosts. An eaten ghost is only a pair of eyes.
 
         Args:
             ghosts: The ghosts, in the order of their images.
-            progress: From 0 to 1, between their two cells.
         """
         for ghost, image in zip(ghosts, self.assets.ghosts):
-            if ghost.state == GhostState.RESPAWNING:
-                continue
             if ghost.state == GhostState.ESCAPING:
                 image = self.assets.blue_ghost
-            self.draw_sprite(image, ghost.get_exact_position(progress))
+            elif ghost.is_eaten():
+                image = self.assets.eyes
+            position = ghost.get_exact_position(ghost.get_progress())
+            self.draw_sprite(image, position)
 
     def draw_sprite(self, image: pygame.Surface,
                     position: tuple[float, float]) -> None:

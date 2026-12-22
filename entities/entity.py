@@ -31,6 +31,19 @@ def get_next_cell(grid: Grid, cell: Cell, direction: str) -> Cell | None:
     return x + step_x, y + step_y
 
 
+def next_tick(tick: int, last: int) -> int:
+    """Count frames from 1 to last, then start again at 1.
+
+    Args:
+        tick: Current count.
+        last: Number of frames in the cycle.
+
+    Returns:
+        The next count.
+    """
+    return 1 if tick >= last else tick + 1
+
+
 class Entity:
     """Something that moves in the maze, one cell at a time."""
 

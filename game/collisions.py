@@ -41,20 +41,18 @@ def is_touching(first: Position, second: Position) -> bool:
 
 
 def touch_ghosts(player: Player, position: Position, ghosts: list[Ghost],
-                 ghost_progress: float, ghost_points: int,
-                 is_invincible: bool) -> None:
+                 ghost_points: int, is_invincible: bool) -> None:
     """Eat the blue ghosts that touch the player, or lose a life.
 
     Args:
         player: The player.
         position: Exact position of the player.
         ghosts: The ghosts.
-        ghost_progress: How far they are between two cells, 0 to 1.
         ghost_points: Points for an eaten ghost.
         is_invincible: True if ghosts cannot hurt the player.
     """
     for ghost in ghosts:
-        ghost_position = ghost.get_exact_position(ghost_progress)
+        ghost_position = ghost.get_exact_position(ghost.get_progress())
         if not is_touching(position, ghost_position):
             continue
         if ghost.state == GhostState.ESCAPING:

@@ -1,11 +1,14 @@
-"""The ghosts: chase, run away and respawn."""
+"""The ghosts: chase, run away, go home and respawn."""
 
+import math
 import random
 import time
 from collections import deque
 from enum import Enum
 
-from entities.entity import DIRECTIONS, Cell, Entity, get_next_cell
+from entities.entity import (DIRECTIONS, Cell, Entity, get_next_cell,
+                             next_tick)
+from game.settings import EYES_FRAMES, GHOST_FRAMES
 from maze.builder import Grid
 from maze.pacgums import get_corners
 
@@ -15,7 +18,8 @@ class GhostState(Enum):
 
     CHASING = "chasing"
     ESCAPING = "escaping"  # blue, can be eaten
-    RESPAWNING = "respawning"  # eaten, waiting in its corner
+    GOING_HOME = "going home"  # eaten, only eyes, running to its corner
+    RESPAWNING = "respawning"  # eyes waiting in the corner
 
 
 class Ghost(Entity):
@@ -40,12 +44,42 @@ class Ghost(Entity):
         self.state = GhostState.CHASING
         self.state_start = 0.0
 
+        # Frames spent on the current move, and frames it needs
+        self.tick = 0
+        self.frames = GHOST_FRAMES
+
         # Timers in seconds
         self.edible_time = max(5, 10 - level * 0.5)
         self.respawn_time = max(1, (4 if is_hunter else 8) - level * 0.5)
 
+    def get_progress(self) -> float:
+        """Get how far the ghost is between two cells.
+
+        Returns:
+            From 0 to 1.
+        """
+        return self.tick / self.frames
+
+    def is_eaten(self) -> bool:
+        """Check if only the eyes are left.
+
+        Returns:
+            True until the ghost is back to life.
+        """
+        return self.state in (GhostState.GOING_HOME, GhostState.RESPAWNING)
+
     def update(self, player_cell: Cell) -> None:
-        """Play one turn: check the timers, then move.
+        """Play one frame. A new turn starts when the last move is over.
+
+        Args:
+            player_cell: Where the player is.
+        """
+        self.tick = next_tick(self.tick, self.frames)
+        if self.tick == 1:
+            self.play_turn(player_cell)
+
+    def play_turn(self, player_cell: Cell) -> None:
+        """Check the timers, then move.
 
         Args:
             player_cell: Where the player is.
@@ -54,6 +88,8 @@ class Ghost(Entity):
         if self.state == GhostState.RESPAWNING:
             if elapsed >= self.respawn_time:
                 self.state = GhostState.CHASING
+        elif self.state == GhostState.GOING_HOME:
+            self.go_home()
         elif self.state == GhostState.ESCAPING:
             if elapsed >= self.edible_time:
                 self.state = GhostState.CHASING
@@ -64,15 +100,26 @@ class Ghost(Entity):
 
     def make_edible(self) -> None:
         """Turn blue, unless the ghost is already eaten."""
-        if self.state != GhostState.RESPAWNING:
+        if not self.is_eaten():
             self.state = GhostState.ESCAPING
             self.state_start = time.time()
 
     def get_eaten(self) -> None:
-        """Go back to the corner and wait there."""
-        self.state = GhostState.RESPAWNING
-        self.state_start = time.time()
-        self.go_to_start()
+        """Become a pair of eyes, faster than a normal ghost."""
+        self.state = GhostState.GOING_HOME
+        # Finish the current move at the new speed, from the same place
+        self.tick = math.ceil(self.get_progress() * EYES_FRAMES)
+        self.frames = EYES_FRAMES
+
+    def go_home(self) -> None:
+        """Take one step to the corner, or start waiting if it is there."""
+        self.previous = self.position
+        if self.position == self.start:
+            self.state = GhostState.RESPAWNING
+            self.state_start = time.time()
+            self.frames = GHOST_FRAMES
+        else:
+            self.position = self.find_step_to(self.start)
 
     def freeze(self) -> None:
         """Stay still on the current cell (cheat mode)."""

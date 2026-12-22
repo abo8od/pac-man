@@ -196,7 +196,7 @@ class App:
         self.screen.blit(self.assets.background, (0, 0))
         LevelRenderer(self.screen, self.assets, session.grid).draw(
             session.pacgums, session.player, session.ghosts,
-            session.get_player_progress(), session.get_ghost_progress())
+            session.get_player_progress())
         self.hud.draw(session.player.score, session.player.lives,
                       session.time_left, session.level_index + 1)
         self.cheat_panel.draw(self.cheats)

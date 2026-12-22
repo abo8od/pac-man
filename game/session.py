@@ -3,11 +3,11 @@
 from enum import Enum, auto
 from typing import Any
 
+from entities.entity import next_tick
 from entities.ghost import create_ghosts
 from entities.player import Player
 from game.collisions import eat_pacgums, touch_ghosts
-from game.settings import (FPS, GHOST_FRAMES, LEVELS, PLAYER_BOOST_FRAMES,
-                           PLAYER_FRAMES)
+from game.settings import FPS, LEVELS, PLAYER_BOOST_FRAMES, PLAYER_FRAMES
 from maze.builder import build_maze, get_level_seed
 from maze.pacgums import place_pacgums
 from ui.buttons import Action
@@ -19,19 +19,6 @@ class Status(Enum):
     PLAYING = auto()
     WON = auto()
     LOST = auto()
-
-
-def next_tick(tick: int, last: int) -> int:
-    """Count frames from 1 to last, then start again at 1.
-
-    Args:
-        tick: Current count.
-        last: Number of frames in the cycle.
-
-    Returns:
-        The next count.
-    """
-    return 1 if tick >= last else tick + 1
 
 
 class Session:
@@ -49,7 +36,6 @@ class Session:
         self.status = Status.PLAYING
         self.player_frames = PLAYER_FRAMES
         self.player_tick = 0
-        self.ghost_tick = 0
         self.timer_tick = 0
         self.start_level(0, config["lives"], 0)
 
@@ -88,14 +74,6 @@ class Session:
         """
         return self.player_tick / self.player_frames
 
-    def get_ghost_progress(self) -> float:
-        """Get how far the ghosts are between two cells.
-
-        Returns:
-            From 0 to 1.
-        """
-        return self.ghost_tick / GHOST_FRAMES
-
     def update(self) -> None:
         """Play one frame."""
         self.move_everyone()
@@ -107,7 +85,6 @@ class Session:
             return
 
         touch_ghosts(self.player, position, self.ghosts,
-                     self.get_ghost_progress(),
                      self.config["points_per_ghost"],
                      Action.INVINCIBLE in self.cheats)
         self.update_timer()
@@ -116,11 +93,10 @@ class Session:
 
     def move_everyone(self) -> None:
         """Start a new move each time the previous one is finished."""
-        self.ghost_tick = next_tick(self.ghost_tick, GHOST_FRAMES)
         for ghost in self.ghosts:
             if Action.FREEZE_GHOSTS in self.cheats:
                 ghost.freeze()
-            elif self.ghost_tick == 1:
+            else:
                 ghost.update(self.player.position)
 
         self.player_tick = next_tick(self.player_tick, self.player_frames)
