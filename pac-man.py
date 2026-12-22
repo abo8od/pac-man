@@ -6,6 +6,7 @@ import pygame
 
 from config.loader import load_config
 from game.app import App
+from storage.paths import writable_path
 
 
 def main() -> int:
@@ -14,11 +15,15 @@ def main() -> int:
     Returns:
         The exit code: 0 on success, 1 on an error.
     """
-    if len(sys.argv) != 2:
+    arguments = sys.argv[1:]
+    if getattr(sys, "frozen", False) and not arguments:
+        # Packaged game opened with a double click
+        arguments = [writable_path("config.json")]
+    if len(arguments) != 1:
         print("Usage: python3 pac-man.py config.json")
         return 1
 
-    config = load_config(sys.argv[1])
+    config = load_config(arguments[0])
     try:
         pygame.init()
         App(config).run()

@@ -1,0 +1,34 @@
+PAC-MAN
+=======
+
+START
+  Open the "Pac-Man" program in this folder.
+
+GOAL
+  Eat every pacgum to clear a level. Clear the 10 levels to win.
+  You lose when you have no lives left or when the time runs out.
+
+CONTROLS
+  Arrow keys or W A S D   move
+  Esc                     pause
+  Mouse                   click the buttons
+  At the end, type your name and press Enter to save your score.
+
+GHOSTS
+  Touching a ghost costs a life. The large pacgums in the 4 corners
+  turn the ghosts blue for a few seconds: eat them for extra points.
+
+CHEATS
+  The purple buttons on the right of the maze are there to test the
+  game: skip a level, add a life, freeze the ghosts, become
+  invincible, pause the timer or move faster.
+
+OPTIONS
+  Edit "config.json" with any text editor, then start the game again.
+  You can change the lives, the time per level, the number of pacgums,
+  the points and the maze of level 1 (seed). A wrong value is replaced
+  by its default.
+
+SCORES
+  The 10 best scores are saved in "highscores.json" in this folder.
+  Delete that file to start again from zero.

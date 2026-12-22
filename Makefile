@@ -3,7 +3,7 @@ MAIN = pac-man.py
 CONFIG = config.json
 WHEEL = mazegenerator-2.1.0-py3-none-any.whl
 
-.PHONY: all install run debug clean lint lint-strict
+.PHONY: all install run debug clean lint lint-strict package
 
 all: run
 
@@ -27,3 +27,7 @@ lint:
 lint-strict:
 	$(PYTHON) -m flake8 .
 	$(PYTHON) -m mypy . --strict
+
+package:
+	$(PYTHON) -m pip install pyinstaller
+	$(PYTHON) -m PyInstaller --noconfirm Pacman.spec
