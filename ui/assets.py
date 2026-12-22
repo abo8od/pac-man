@@ -106,7 +106,7 @@ class Assets:
         self.blue_ghost = load_image("ghosts/blue_ghost.png")
 
         # Menus and screens
-        self.background = load_image("menu/game_background.png")
+        self.background = load_image("menu/game_background.png").convert()
         self.logo = load_image("menu/Pac-Man-Logo.png")
         self.pause_image = load_image("menu/pac-man.png")
         self.yellow_button = load_image("menu/yellow_button.png")
