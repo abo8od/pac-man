@@ -59,5 +59,5 @@ def touch_ghosts(player: Player, position: Position, ghosts: list[Ghost],
             ghost.get_eaten()
             player.score += ghost_points
         elif ghost.state == GhostState.CHASING and not is_invincible:
-            if not player.lose_life():
-                return
+            player.lose_life()
+            return  # only one life, even if two ghosts touch

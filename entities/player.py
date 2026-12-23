@@ -59,12 +59,7 @@ class Player(Entity):
                 self.grid, self.position, self.direction)
             self.position = next_cell or self.position
 
-    def lose_life(self) -> bool:
-        """Remove a life and go back to the middle.
-
-        Returns:
-            True if the player still has lives.
-        """
+    def lose_life(self) -> None:
+        """Remove a life and go back to the middle."""
         self.lives -= 1
         self.go_to_start()
-        return self.lives > 0
