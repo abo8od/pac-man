@@ -108,6 +108,7 @@ class Assets:
 
         # Menus and screens
         self.background = load_image("menu/game_background.png").convert()
+        self.panel = load_image("menu/panel.png")
         self.logo = load_image("menu/Pac-Man-Logo.png")
         self.pause_image = load_image("menu/pac-man.png")
         self.yellow_button = load_image("menu/yellow_button.png")

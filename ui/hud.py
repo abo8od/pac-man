@@ -48,27 +48,27 @@ class Hud:
             level: Level number, starting at 1.
         """
         self.draw_text(f"score: {score}", self.assets.level_font,
-                       CENTER_X - 900, 320)
+                       CENTER_X - 900)
         self.draw_lives(lives)
         time_text = f"{seconds // 60:02}:{seconds % 60:02}"
-        self.draw_text(time_text, self.assets.timer_font, CENTER_X - 80, 130)
+        self.draw_text(time_text, self.assets.timer_font, CENTER_X - 80)
         self.draw_text(f"level: {level}", self.assets.level_font,
-                       CENTER_X + 200, 190)
+                       CENTER_X + 200)
 
-    def draw_text(self, text: str, font: pygame.font.Font, left: int,
-                  width: int) -> None:
+    def draw_text(self, text: str, font: pygame.font.Font,
+                  left: int) -> None:
         """Draw a text on a black box.
 
         Args:
             text: The text.
             font: Its font.
-            left: Left side of the box.
-            width: Smallest width of the box. It grows with the text.
+            left: Left side of the text.
         """
         image = font.render(text, True, "white")
-        width = max(width, image.get_width())
-        pygame.draw.rect(self.screen, "black", (left, HUD_TOP, width, 50))
-        self.screen.blit(image, (left, HUD_TOP))
+        area = image.get_rect(left=left, centery=HUD_TOP + 25)
+        box = (left - 10, HUD_TOP, area.width + 20, 50)
+        pygame.draw.rect(self.screen, "black", box)
+        self.screen.blit(image, area)
 
     def draw_lives(self, lives: int) -> None:
         """Draw up to 3 hearts, then the number of extra lives.
@@ -77,7 +77,7 @@ class Hud:
             lives: Lives left.
         """
         left = CENTER_X - 360
-        pygame.draw.rect(self.screen, "black", (left, HUD_TOP, 200, 50))
+        pygame.draw.rect(self.screen, "black", (left, HUD_TOP, 210, 50))
         for i in range(min(lives, MAX_HEARTS)):
             self.screen.blit(self.assets.heart, (left + i * 40, HUD_TOP - 5))
         if lives > MAX_HEARTS:

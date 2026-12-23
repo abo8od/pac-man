@@ -8,7 +8,7 @@ A Pac-Man game written in Python with Pygame. You move through a maze, eat every
 
 The goal of the project is to build a complete game with a clean object-oriented structure: a safe config file, saved highscores, a full set of screens, a cheat mode for reviewers and a packaged version that runs without Python.
 
-This repository is a refactored version of our first Pac-Man. The rules and the look are the same, but the code was reorganized. See [project_management/](project_management/) for how it was done.
+This repository is a refactored version of our first Pac-Man. The rules are the same, but the code was reorganized and the images are new, inspired by Petra. See [project_management/](project_management/) for how it was done.
 
 **Main features**
 

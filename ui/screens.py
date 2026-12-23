@@ -46,9 +46,15 @@ class Screen:
             for top, text, action in buttons
         ]
 
-    def draw_base(self) -> None:
-        """Draw the background and the buttons."""
+    def draw_base(self, has_panel: bool = False) -> None:
+        """Draw the background and the buttons.
+
+        Args:
+            has_panel: True to add a dark panel, so texts are readable.
+        """
         self.screen.blit(self.assets.background, (0, 0))
+        if has_panel:
+            self.screen.blit(self.assets.panel, (CENTER_X - 405, 30))
         for button in self.buttons:
             button.draw(self.screen)
 
@@ -108,7 +114,7 @@ class InstructionsScreen(Screen):
 
     def draw(self) -> None:
         """Draw the rules, then the arrow keys."""
-        self.draw_base()
+        self.draw_base(has_panel=True)
         font = self.assets.rules_font
         for i, rule in enumerate(RULES):
             self.draw_text(rule, font, "white",
@@ -124,7 +130,7 @@ class HighscoresScreen(Screen):
     def __init__(self, screen: pygame.Surface, assets: Assets) -> None:
         """Create the back button."""
         super().__init__(screen, assets, [
-            (CENTER_Y + 300, "Back to Menu", Action.MENU)
+            (CENTER_Y + 280, "Back to Menu", Action.MENU)
         ])
 
     def draw(self, scores: list[Highscore]) -> None:
@@ -133,7 +139,7 @@ class HighscoresScreen(Screen):
         Args:
             scores: The scores, highest first.
         """
-        self.draw_base()
+        self.draw_base(has_panel=True)
         bold = self.assets.name_font
         self.draw_centered("TOP 10 PLAYERS", bold, "green", CENTER_Y - 500)
         self.draw_text("SCORE", bold, "green", CENTER_X - 180, CENTER_Y - 400)
@@ -182,7 +188,7 @@ class EndScreen(Screen):
             score: Final score.
             has_won: True for the victory screen.
         """
-        self.draw_base()
+        self.draw_base(has_panel=True)
         if has_won:
             self.screen.blit(self.assets.you_win,
                              (CENTER_X - 380, CENTER_Y - 650))
@@ -198,7 +204,7 @@ class EndScreen(Screen):
         """Draw the dancing ghosts, changing image every 3 frames."""
         frames = self.assets.end_animation
         self.screen.blit(frames[self.tick // 3 % len(frames)],
-                         (CENTER_X - 250, CENTER_Y + 200))
+                         (CENTER_X - 250, CENTER_Y + 170))
         self.tick += 1
 
     def draw_name_box(self, name: str) -> None:

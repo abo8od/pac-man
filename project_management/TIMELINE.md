@@ -28,6 +28,7 @@ These dates come from the git history of this repository.
 | Added | Eaten ghosts run home as eyes | Done | Dec 22 | `a2de80f` |
 | 7 | Packaging and documents | Done | Dec 22 | `1ea1413` |
 | 8 | Bug fixes and final check | Done | Dec 23 | `bda0fd2` to `70fda66` |
+| Added | New images | Done | Dec 23 | `assets: new images` |
 
 ## Plan and reality
 

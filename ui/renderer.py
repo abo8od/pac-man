@@ -10,7 +10,7 @@ from maze.pacgums import Pacgum, SuperPacgum
 from ui.assets import Assets
 
 WALL = 4  # wall thickness, in pixels
-SPRITE_MARGIN = 8  # space between a cell's edge and its image
+SPRITE_MARGIN = 5  # space between a cell's edge and its 30-pixel image
 MAZE_TOP = SCREEN_HEIGHT // 2 - 300
 
 
