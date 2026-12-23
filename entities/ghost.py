@@ -152,13 +152,17 @@ class Ghost(Entity):
         Args:
             player_cell: Where the player is.
         """
+        last_cell = self.previous
         self.previous = self.position
         if self.position == player_cell:
             return
         if self.is_hunter:
             self.position = self.find_step_to(player_cell)
         else:
-            self.position = random.choice(self.get_open_cells(self.position))
+            cells = self.get_open_cells(self.position)
+            if len(cells) > 1 and last_cell in cells:
+                cells.remove(last_cell)  # do not turn straight back
+            self.position = random.choice(cells)
 
     def find_step_to(self, target: Cell) -> Cell:
         """Find the first step of the shortest path (breadth-first search).
