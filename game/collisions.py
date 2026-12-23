@@ -44,6 +44,8 @@ def touch_ghosts(player: Player, position: Position, ghosts: list[Ghost],
                  ghost_points: int, is_invincible: bool) -> None:
     """Eat the blue ghosts that touch the player, or lose a life.
 
+    After a lost life, all the ghosts go back to their corners.
+
     Args:
         player: The player.
         position: Exact position of the player.
@@ -60,4 +62,7 @@ def touch_ghosts(player: Player, position: Position, ghosts: list[Ghost],
             player.score += ghost_points
         elif ghost.state == GhostState.CHASING and not is_invincible:
             player.lose_life()
+            # Without this, a ghost near the middle would touch again
+            for other in ghosts:
+                other.reset()
             return  # only one life, even if two ghosts touch

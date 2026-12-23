@@ -104,6 +104,13 @@ class Ghost(Entity):
             self.state = GhostState.ESCAPING
             self.state_start = time.time()
 
+    def reset(self) -> None:
+        """Start again from the corner, as at the start of a level."""
+        self.go_to_start()
+        self.state = GhostState.CHASING
+        self.tick = 0
+        self.frames = GHOST_FRAMES
+
     def get_eaten(self) -> None:
         """Become a pair of eyes, faster than a normal ghost."""
         self.state = GhostState.GOING_HOME
