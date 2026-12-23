@@ -2,13 +2,12 @@
 
 import math
 import random
-import time
 from collections import deque
 from enum import Enum
 
 from entities.entity import (DIRECTIONS, Cell, Entity, get_next_cell,
                              next_tick)
-from game.settings import EYES_FRAMES, GHOST_FRAMES
+from game.settings import EYES_FRAMES, FPS, GHOST_FRAMES
 from maze.builder import Grid
 from maze.pacgums import get_corners
 
@@ -42,7 +41,8 @@ class Ghost(Entity):
         super().__init__(grid, start)
         self.is_hunter = is_hunter
         self.state = GhostState.CHASING
-        self.state_start = 0.0
+        # Frames since the state changed. They stop during the pause.
+        self.state_frames = 0
 
         # Frames spent on the current move, and frames it needs
         self.tick = 0
@@ -74,6 +74,7 @@ class Ghost(Entity):
         Args:
             player_cell: Where the player is.
         """
+        self.state_frames += 1
         self.tick = next_tick(self.tick, self.frames)
         if self.tick == 1:
             self.play_turn(player_cell)
@@ -84,7 +85,7 @@ class Ghost(Entity):
         Args:
             player_cell: Where the player is.
         """
-        elapsed = time.time() - self.state_start
+        elapsed = self.state_frames / FPS
         if self.state == GhostState.RESPAWNING:
             if elapsed >= self.respawn_time:
                 self.state = GhostState.CHASING
@@ -102,7 +103,7 @@ class Ghost(Entity):
         """Turn blue, unless the ghost is already eaten."""
         if not self.is_eaten():
             self.state = GhostState.ESCAPING
-            self.state_start = time.time()
+            self.state_frames = 0
 
     def reset(self) -> None:
         """Start again from the corner, as at the start of a level."""
@@ -123,7 +124,7 @@ class Ghost(Entity):
         self.previous = self.position
         if self.position == self.start:
             self.state = GhostState.RESPAWNING
-            self.state_start = time.time()
+            self.state_frames = 0
             self.frames = GHOST_FRAMES
         else:
             self.position = self.find_step_to(self.start)
