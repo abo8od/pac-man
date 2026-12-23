@@ -26,13 +26,15 @@ These dates come from the git history of this repository.
 | 5 | Screens and highscores | Done | Dec 22 | `08e8b82` |
 | 6 | Game loop and cheats | Done | Dec 22 | `eb7fbb7` |
 | Added | Eaten ghosts run home as eyes | Done | Dec 22 | `a2de80f` |
-| 7 | Packaging and documents | Done | Dec 22 | `docs: packaging and readme` |
-| 8 | Bug fixes and final check | To do | | |
+| 7 | Packaging and documents | Done | Dec 22 | `1ea1413` |
+| 8 | Bug fixes and final check | Done | Dec 23 | `bda0fd2` to `70fda66` |
 
 ## Plan and reality
 
 - The order of the phases did not change.
 - The eyes of eaten ghosts were not in the plan. The idea came from playing the first playable version, so it was added before phase 7.
 - Some old bugs were planned for phase 8 but disappeared earlier, because the new structure does not allow them. See [RISK_ANALYSIS.md](RISK_ANALYSIS.md).
+
+- One more bug was found in phase 8: a ghost near the middle could take all the lives at once.
 
 **TODO for the team:** add the date of the Itch.io upload and of the defense.

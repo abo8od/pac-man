@@ -21,7 +21,8 @@
 | Move with arrows and with WASD | The player follows and never crosses a wall | OK | |
 | Eat a pacgum, then a super-pacgum | +10, then +50 and the ghosts turn blue | OK | |
 | Eat a blue ghost | +200, eyes run to the corner, then the ghost comes back | OK | |
-| Touch a normal ghost | One life less, back to the middle | OK | |
+| Touch a normal ghost | One life less, back to the middle, ghosts back to their corners | OK | |
+| Stay still in the middle until a ghost comes | Only one life is lost each time | OK | |
 | Clear a level | Next level, same score and lives | OK | |
 | Start two games and compare level 2 | Level 1 is the same, level 2 is different | OK | |
 
@@ -41,7 +42,7 @@
 | Test | Expected result | Script | By hand |
 |---|---|---|---|
 | Open instructions and highscores | They open, and the button goes back to the menu | OK | |
-| Pause, wait, then continue | The time and the player did not move | OK | |
+| Pause, wait, then continue | The time and the player did not move, blue ghosts are still blue | OK | |
 | Pause, then Main Menu | Back to the menu without a name | OK | |
 | Use each of the 6 cheats | The effect is visible, the light is green when on | OK | |
 | Skip all 10 levels | Victory screen | OK | |
@@ -57,4 +58,6 @@
 
 ## Comparison with the first version
 
-A script played the old and new versions together with the same random numbers. Positions, score, lives, ghosts and pacgums were the same on about 332,000 frames. This was done before the eyes of eaten ghosts were added.
+A script played the old and new versions together with the same random numbers. Positions, score, lives, ghosts and pacgums were the same on about 332,000 frames. This was done before the eyes of eaten ghosts and the fixes of phase 8, which change the game on purpose.
+
+At the end, a bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config, with at least 18 seconds left on each level. The full game also ran on Python 3.10.

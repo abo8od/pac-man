@@ -15,7 +15,8 @@ CONTROLS
   At the end, type your name and press Enter to save your score.
 
 GHOSTS
-  Touching a ghost costs a life. The large pacgums in the 4 corners
+  Touching a ghost costs a life, and all the ghosts go back to their
+  corners. The large pacgums in the 4 corners
   turn the ghosts blue for a few seconds: eat them for extra points.
 
 CHEATS

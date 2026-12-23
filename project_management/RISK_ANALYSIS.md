@@ -10,15 +10,6 @@
 | No automatic tests in the repository | A change can break something without a warning | Follow [TEST_PLAN.md](TEST_PLAN.md) after each change |
 | The packaged game was only tested on Linux | It may behave differently on Windows | Build it on each system and test it before the upload |
 
-## Known bugs, kept for phase 8
-
-| Bug | Effect |
-|---|---|
-| Two ghosts touch the player in the same frame | 2 lives are lost instead of 1 |
-| Ghost timers keep running during the pause | Blue ghosts can turn back to normal while the game is paused |
-| Random ghosts can turn straight back | They look undecided |
-| A ghost repeats its last step when it stops being blue | It jumps back by one cell |
-
 ## Risks that happened
 
 ### In the first version
@@ -41,3 +32,13 @@
 | `lives: 0` or `true` was accepted in the config | Every value has limits, and `true` is not a number |
 | Finishing a level on a corner pacgum could cost a life | The new level starts before ghosts are checked |
 | Turning off the speed cheat made the player jump | The speed only changes between two moves |
+
+### Old bugs fixed in phase 8
+
+| Bug | Solution | Commit |
+|---|---|---|
+| Two ghosts touching the player took 2 lives | Only one life can be lost at a time | `bda0fd2` |
+| A ghost near the middle took all the lives in a few frames | All the ghosts go back to their corners after a lost life | `91db98f` |
+| Ghost timers kept running during the pause | They count game frames instead of real time | `e1aec4d` |
+| Random ghosts could turn straight back | They only go back if there is no other way | `8c5c7ba` |
+| A ghost repeated its last step when it stopped being blue | It always moves after a change of state | `70fda66` |

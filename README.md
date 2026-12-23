@@ -125,7 +125,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 
 - **Movement:** the player and the ghosts are always on a cell and move one cell at a time. They also remember the previous cell, so they can be drawn sliding between the two. The player needs 12 frames per cell and a ghost 30, at 60 frames per second.
 - **Turning:** the last key is remembered, and the player turns as soon as that way is open.
-- **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a pair of eyes, runs to its corner, waits, then comes back.
+- **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a pair of eyes, runs to its corner, waits, then comes back. When the player loses a life, all the ghosts go back to their corners.
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` catches anything unexpected, so there is never a traceback.
