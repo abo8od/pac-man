@@ -85,19 +85,21 @@ class Ghost(Entity):
         Args:
             player_cell: Where the player is.
         """
-        elapsed = self.state_frames / FPS
-        if self.state == GhostState.RESPAWNING:
-            if elapsed >= self.respawn_time:
-                self.state = GhostState.CHASING
+        seconds = self.state_frames / FPS
+        is_back = (self.state == GhostState.RESPAWNING
+                   and seconds >= self.respawn_time)
+        is_brave = (self.state == GhostState.ESCAPING
+                    and seconds >= self.edible_time)
+        if is_back or is_brave:
+            self.state = GhostState.CHASING
+
+        # Always move after a change, or the last step is drawn again
+        if self.state == GhostState.CHASING:
+            self.chase(player_cell)
+        elif self.state == GhostState.ESCAPING:
+            self.run_away(player_cell)
         elif self.state == GhostState.GOING_HOME:
             self.go_home()
-        elif self.state == GhostState.ESCAPING:
-            if elapsed >= self.edible_time:
-                self.state = GhostState.CHASING
-            else:
-                self.run_away(player_cell)
-        else:
-            self.chase(player_cell)
 
     def make_edible(self) -> None:
         """Turn blue, unless the ghost is already eaten."""
