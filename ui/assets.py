@@ -8,18 +8,13 @@ import os
 
 import pygame
 
-from entities.player import FRAME_COUNT
+from entities.entity import DIRECTIONS
 from storage.paths import resource_path
 
 GHOST_NAMES = ["blinky", "pinky", "inky", "clyde"]
 
-# Image folder of each player direction
-PLAYER_FOLDERS = {
-    "U": "pacman-up",
-    "R": "pacman-right",
-    "D": "pacman-down",
-    "L": "pacman-left"
-}
+# The walking animation of the player, always facing right
+PLAYER_NAMES = ["open", "half", "closed"]
 
 
 class AssetError(Exception):
@@ -43,6 +38,37 @@ def load_image(name: str) -> pygame.Surface:
         return pygame.image.load(path).convert_alpha()
     except (OSError, pygame.error) as error:
         raise AssetError(f"cannot load image '{path}': {error}") from error
+
+
+def turn_image(image: pygame.Surface, direction: str) -> pygame.Surface:
+    """Turn an image that faces right, by copying it pixel by pixel.
+
+    Left is a mirror and not a rotation, so the head stays on top.
+
+    Args:
+        image: The image facing right.
+        direction: Where it must face: "U", "R", "D" or "L".
+
+    Returns:
+        A new image facing that way.
+    """
+    width, height = image.get_size()
+    # Up and down lay the image on its side, so the sizes are swapped
+    size = (height, width) if direction in "UD" else (width, height)
+    turned = pygame.Surface(size, pygame.SRCALPHA)
+
+    for y in range(height):
+        for x in range(width):
+            if direction == "U":
+                place = (y, width - 1 - x)
+            elif direction == "D":
+                place = (height - 1 - y, x)
+            elif direction == "L":
+                place = (width - 1 - x, y)
+            else:
+                place = (x, y)
+            turned.set_at(place, image.get_at((x, y)))
+    return turned
 
 
 def load_font(name: str, size: int) -> pygame.font.Font:
@@ -95,12 +121,14 @@ class Assets:
 
     def __init__(self) -> None:
         """Load everything, or raise AssetError."""
-        # Player: 3 images per direction. Ghosts: one image each.
+        # Player: 3 images facing right, turned for each direction
+        right = [load_image(f"pac-man/{name}.png") for name in PLAYER_NAMES]
         self.player = {
-            direction: [load_image(f"{folder}/{number}.png")
-                        for number in range(1, FRAME_COUNT + 1)]
-            for direction, folder in PLAYER_FOLDERS.items()
+            direction: [turn_image(image, direction) for image in right]
+            for direction in DIRECTIONS
         }
+
+        # Ghosts: one image each
         self.ghosts = [load_image(f"ghosts/{name}.png")
                        for name in GHOST_NAMES]
         self.blue_ghost = load_image("ghosts/blue_ghost.png")

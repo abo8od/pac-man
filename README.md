@@ -129,7 +129,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` catches anything unexpected, so there is never a traceback.
-- **Images:** they are saved at the size they are drawn, and loaded once at startup.
+- **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
 
 ## General Software Architecture
 
@@ -205,5 +205,9 @@ The fonts are Comfortaa and Montserrat. Their licenses are in `assets/fonts/`.
 - It analyzed the first version against the subject and proposed the plan in phases.
 - It wrote the refactored code of every folder, starting from our first version. The config loader and validator started from our own commits in this repository.
 - It wrote the scripts that compared the old and new versions, and drafted this README and the project documents.
+
+- It cleaned and resized the new images, and made the eyes of eaten ghosts from the blue ghost.
+
+The 3 images of the player were generated with Google Gemini.
 
 We gave the requirements, made the choices (such as the number of pacgums, levels in the code and the eyes of eaten ghosts) and approved each phase. The commits written by Claude have "Claude" as their author.
