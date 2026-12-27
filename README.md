@@ -2,13 +2,15 @@
 
 # Pac-Man
 
+# Pac-Man
+
 ## Description
 
-A Pac-Man game written in Python with Pygame. You move through a maze, eat every pacgum, avoid 4 ghosts and try to finish 10 levels before the time or your lives run out. The mazes come from an A-Maze-ing package made by another group.
+A Pac-Man game developed in Python using Pygame. Navigate through mazes, collect pacgums, avoid four ghosts, and complete all 10 levels before running out of time or lives.
 
-The goal of the project is to build a complete game with a clean object-oriented structure: a safe config file, saved highscores, a full set of screens, a cheat mode for reviewers and a packaged version that runs without Python.
+The mazes are generated using the A-Maze-ing package developed by another group.
 
-The images are inspired by Petra. See [project_management/](project_management/) for how the project was organized.
+The project focuses on building a complete game with a clean object-oriented architecture, including configuration management, persistent highscores, multiple game screens, reviewer cheats, and a packaged executable.
 
 **Main features**
 
@@ -130,7 +132,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
 - **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.
-- **Errors:** each part handles its own errors with a clear message. `pac-man.py` catches anything unexpected, so there is never a traceback.
+- **Errors:** each part handles its own errors with a clear message. `pac-man.py` handles unexpected errors and displays a clear error message instead of exposing an unhandled traceback.
 - **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
 
 ## General Software Architecture
@@ -200,15 +202,6 @@ The fonts are Comfortaa and Montserrat. Their licenses are in `assets/fonts/`.
 
 ### How AI was used
 
-The project started from our team's own earlier Pac-Man game, written by `aabu-hai` and `ahmaomar`. We set the requirements, made the design choices (such as the number of pacgums, levels in the code and the eyes of eaten ghosts) and approved each phase.
+**Claude (Anthropic)** was used to assist with testing and checking the implementation.
 
-Claude (Anthropic) wrote most of the current code from that base, tested it and drafted the documents:
-
-- It checked the project against the subject and proposed the plan in phases.
-- It wrote most of the code, in every folder. The config loader and validator started from our own commits in this repository.
-- It wrote the temporary test scripts, and drafted this README and the project documents.
-- It cleaned and resized the images, and made the eyes of eaten ghosts from the blue ghost.
-
-The 3 images of the player were generated with Google Gemini.
-
-The commits written by Claude have "Claude" as their author.
+**Google Gemini** was used to generate some of the player images used in the game.

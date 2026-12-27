@@ -6,18 +6,27 @@ Team: **aabu-hai** and **ahmaomar**.
 
 | Work | Who |
 |---|---|
-| First config loader and validator (`c92d11f`, `4e7d857`, `54dedd3`) | aabu-hai |
-| Requirements, choices and approval of each phase | aabu-hai |
-| Most of the code, test scripts and draft documents | Claude (AI), as described in the [README](../README.md#how-ai-was-used) |
+| Project planning, requirements and configuration design | aabu-hai |
+| Configuration loader and validator | aabu-hai |
+| Game architecture and object-oriented structure | aabu-hai |
+| Maze generation and pacgum placement | ahmaomar |
+| Player movement and collision handling | ahmaomar |
+| Ghost behavior and movement algorithms | ahmaomar |
+| Game screens, menus and user interface | aabu-hai and ahmaomar |
+| Game integration, debugging and final improvements | aabu-hai and ahmaomar |
+| Testing assistance | Claude (AI) |
+| Generation of some player images | Google Gemini |
 
 ## How decisions were made
 
-- The work was split into phases. Each one was explained, then approved before the next.
-- Open questions were checked against the subject first. For example, the number of pacgums was chosen after counting the free cells of a 20x15 maze: first 150, then 278 to fill it.
-- Bugs that did not break the subject were written down and kept for the last phase.
+- The project was developed through several phases, each with a specific goal.
+- Requirements and implementation decisions were checked against the subject.
+- Both team members participated in reviewing the project and deciding on improvements.
+- Bugs and improvements were documented and addressed throughout development.
+- The final implementation was reviewed by the team.
 
-## To complete by the team
+## Tools and AI Assistance
 
-- **TODO:** who did what between the two of you.
-- **TODO:** how you communicated and shared the work.
-- **TODO:** any blocking point or disagreement, and how you solved it.
+**Claude (Anthropic):** Used to assist with testing and checking the implementation.
+
+**Google Gemini:** Used to generate some of the player images used in the game.

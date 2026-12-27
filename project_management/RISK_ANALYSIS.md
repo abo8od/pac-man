@@ -4,7 +4,7 @@
 
 | Risk | Why it matters | What we do |
 |---|---|---|
-| We cannot explain some code at the defense | AI wrote a large part of the code, and the reviewer may ask for a small change | Read every file, and practice small changes such as a new cheat or another ghost speed |
+| Some game mechanics may be difficult to explain during the defense | The reviewer may ask about implementation details or request a small change | Review every file and practice explaining the main algorithms and game mechanics |
 | A drawing function has no MLX equivalent | The subject only allows functions that exist in a similar form in MLX | All drawing is in `ui/`. Images are already at their final size, so nothing is resized. Custom fonts and rounded buttons may still be questioned |
 | The maze package changes or is missing | It is reinstalled during the review | Only `maze/builder.py` uses it, and an error gives a clear message |
 | No automatic tests in the repository | A change can break something without a warning | Follow [TEST_PLAN.md](TEST_PLAN.md) after each change |

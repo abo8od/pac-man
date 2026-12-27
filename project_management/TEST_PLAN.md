@@ -1,8 +1,8 @@
 # Acceptance Test Plan
 
-"Script" means the test was run by a temporary script during development, without a real screen. These scripts are not in the repository.
+Testing was performed throughout development using temporary scripts and manual checks. The temporary scripts are not included in the repository.
 
-**TODO for the team:** play each test on a real screen and write the date in the last column.
+**TODO for the team:** Play each test on a real screen and write the date in the last column.
 
 ## Start and config
 
@@ -59,4 +59,6 @@
 
 ## Full run
 
-A bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config (278 pacgums, 120 seconds). It had at least 34 seconds left after each of the first 9 levels. The full game also ran on Python 3.10.
+A bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config (278 pacgums, 120 seconds). It had at least 34 seconds left after each of the first 9 levels.
+
+The full game also ran on Python 3.10.
