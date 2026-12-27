@@ -72,7 +72,7 @@ Click the purple buttons during a level.
 
 ## Configuration
 
-The config file is JSON. Comments are allowed: `#` and `//` until the end of the line, and `/* ... */`.
+The config file is JSON. Lines that start with `#` are comments and are ignored.
 
 | Key | Default | Allowed values | Meaning |
 |---|---|---|---|
