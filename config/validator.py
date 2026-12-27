@@ -5,12 +5,12 @@ from typing import Any
 DEFAULT_CONFIG: dict[str, Any] = {
     "highscore_filename": "highscores.json",
     "lives": 3,
-    "pacgum": 150,
+    "pacgum": 278,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "points_per_ghost": 200,
     "seed": 42,
-    "level_max_time": 90
+    "level_max_time": 120
 }
 
 # Allowed (min, max) for each number. None means no maximum.

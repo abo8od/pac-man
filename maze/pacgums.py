@@ -67,8 +67,11 @@ def place_pacgums(grid: Grid, count: int, points: int,
         for x, cell in enumerate(row)
         if cell != SOLID and (x, y) not in corners
     ]
-    if count < len(cells):
-        cells = random.sample(cells, count)
+    if count > len(cells):
+        print(f"Config warning: only {len(cells)} pacgums fit in the maze, "
+              f"not {count}. Using {len(cells)}.")
+        count = len(cells)
+    cells = random.sample(cells, count)
 
     pacgums = [Pacgum(cell, points) for cell in cells]
     pacgums += [SuperPacgum(corner, super_points) for corner in corners]

@@ -10,6 +10,7 @@
 |---|---|---|---|
 | Run with no argument, or with 2 | Usage message, clean exit | OK | |
 | Missing file, empty file, broken JSON | Error message, default settings | OK | |
+| 1000 pacgums | Warning, and the maze is filled with 278 | OK | |
 | Wrong type, 0 lives, unknown key | Warning for bad values, unknown key ignored | OK | |
 | Rename an image, then start | Error message, no traceback | OK | |
 | Uninstall the maze package, then start | Message asking to run `make install` | OK | |
@@ -60,4 +61,4 @@
 
 A script played the old and new versions together with the same random numbers. Positions, score, lives, ghosts and pacgums were the same on about 332,000 frames. This was done before the eyes of eaten ghosts and the fixes of phase 8, which change the game on purpose.
 
-At the end, a bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config, with at least 18 seconds left on each level. The full game also ran on Python 3.10.
+At the end, a bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config (278 pacgums, 120 seconds). It had at least 34 seconds left after each of the first 9 levels. The full game also ran on Python 3.10.

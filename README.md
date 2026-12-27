@@ -78,19 +78,19 @@ The config file is JSON. Lines that start with `#` are comments and are ignored.
 |---|---|---|---|
 | `highscore_filename` | `"highscores.json"` | Any text | File where the highscores are saved |
 | `lives` | `3` | 1 to 13 | Lives at the start |
-| `pacgum` | `150` | 1 or more | Pacgums per level. If there are more than free cells, every cell gets one |
+| `pacgum` | `278` | 1 or more | Pacgums per level. If they do not all fit, the maze is filled and a warning is printed |
 | `points_per_pacgum` | `10` | 0 or more | Points for a pacgum |
 | `points_per_super_pacgum` | `50` | 0 or more | Points for a super-pacgum |
 | `points_per_ghost` | `200` | 0 or more | Points for a blue ghost |
 | `seed` | `42` | 1 or more | Maze of the first level |
-| `level_max_time` | `90` | 1 to 300 | Seconds per level |
+| `level_max_time` | `120` | 1 to 300 | Seconds per level |
 
 - A missing key or a wrong value prints a warning, and the default is used.
 - A missing file or broken JSON prints an error, and all the defaults are used.
 - Unknown keys are ignored.
 - `seed` cannot be 0, because the maze package treats 0 as "random".
 
-**Why 150 pacgums?** The subject wants pacgums in most corridors. A 20x15 maze has 278 free cells once the "42" logo and the 4 corners are removed, so 150 fills 54% of them.
+**Why 278 pacgums?** It fills the whole maze, like the original game. A 20x15 maze has 300 cells: 18 are the "42" logo and 4 are corners with a super-pacgum, so 278 are left. A full maze takes longer to clear, so each level lasts 120 seconds.
 
 **The levels are in the code**, in `game/settings.py`: a list of 10 maze sizes, all 20x15.
 

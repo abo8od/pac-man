@@ -33,7 +33,7 @@ This table was made from the git history of the first repository. It uses the na
 ## How decisions were made
 
 - The work was split into phases. Each one was explained, then approved before the next.
-- Open questions were checked against the subject first. For example, 150 pacgums was kept after counting the free cells of a 20x15 maze.
+- Open questions were checked against the subject first. For example, the number of pacgums was chosen after counting the free cells of a 20x15 maze: first 150, then 278 to fill it.
 - Bugs that did not break the subject were written down and kept for the last phase, so that the old and new versions could be compared.
 
 ## To complete by the team
