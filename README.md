@@ -52,7 +52,7 @@ python3 pac-man.py my_config.json
 
 ### Cheats
 
-Click the purple buttons during a level.
+Click the buttons on the right during a level. A button is green while its cheat is on.
 
 | Cheat | Effect |
 |---|---|

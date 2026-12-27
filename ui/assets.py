@@ -144,6 +144,7 @@ class Assets:
         self.pause_image = load_image("menu/pac-man.png")
         self.yellow_button = load_image("menu/yellow_button.png")
         self.purple_button = load_image("menu/purple_button.png")
+        self.green_button = load_image("menu/green_button.png")
         self.arrows = load_image("menu/arrows.png")
         self.heart = load_image("menu/heart.png")
         self.game_over = load_image("menu/game_over.png")

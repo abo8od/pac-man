@@ -21,8 +21,6 @@ CHEATS = [
     ("ADD EXTRA LIFE", Action.EXTRA_LIFE),
     ("SKIP LEVEL", Action.SKIP_LEVEL)
 ]
-# These two act once, so they have no on/off light
-ONE_TIME_CHEATS = [Action.SKIP_LEVEL, Action.EXTRA_LIFE]
 
 
 class Hud:
@@ -97,6 +95,7 @@ class CheatPanel:
             assets: The loaded images and fonts.
         """
         self.screen = screen
+        self.assets = assets
         self.buttons = [
             Button(pygame.Rect(CHEAT_LEFT, CHEAT_TOP + i * CHEAT_SPACING,
                                364, 56),
@@ -106,14 +105,13 @@ class CheatPanel:
         ]
 
     def draw(self, active: set[Action]) -> None:
-        """Draw the buttons with a green or red light.
+        """Draw the buttons, in green if the cheat is on.
 
         Args:
             active: The cheats that are on.
         """
         for button in self.buttons:
+            is_on = button.action in active
+            button.image = (self.assets.green_button if is_on
+                            else self.assets.purple_button)
             button.draw(self.screen)
-            if button.action not in ONE_TIME_CHEATS:
-                color = "green" if button.action in active else "red"
-                light = (button.area.left + 330, button.area.centery)
-                pygame.draw.circle(self.screen, color, light, 10)

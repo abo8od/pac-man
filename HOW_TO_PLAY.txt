@@ -20,9 +20,10 @@ GHOSTS
   turn the ghosts blue for a few seconds: eat them for extra points.
 
 CHEATS
-  The purple buttons on the right of the maze are there to test the
+  The stone buttons on the right of the maze are there to test the
   game: skip a level, add a life, freeze the ghosts, become
-  invincible, pause the timer or move faster.
+  invincible, pause the timer or move faster. A button is green
+  while its cheat is on.
 
 OPTIONS
   Edit "config.json" with any text editor, then start the game again.

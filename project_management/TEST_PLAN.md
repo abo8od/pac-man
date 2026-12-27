@@ -45,7 +45,7 @@
 | Open instructions and highscores | They open, and the button goes back to the menu | OK | |
 | Pause, wait, then continue | The time and the player did not move, blue ghosts are still blue | OK | |
 | Pause, then Main Menu | Back to the menu without a name | OK | |
-| Use each of the 6 cheats | The effect is visible, the light is green when on | OK | |
+| Use each of the 6 cheats | The effect is visible, the button is green when on | OK | |
 | Skip all 10 levels | Victory screen | OK | |
 | Put bad entries in the highscore file | They are skipped, the game continues | OK | |
 
