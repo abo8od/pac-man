@@ -134,6 +134,9 @@ class Assets:
         self.blue_ghost = load_image("ghosts/blue_ghost.png")
         self.eyes = load_image("ghosts/eyes.png")
 
+        # Maze: one block of the "42" logo
+        self.stone = load_image("maze/stone.png").convert()
+
         # Menus and screens
         self.background = load_image("menu/game_background.png").convert()
         self.panel = load_image("menu/panel.png")

@@ -9,7 +9,11 @@ from maze.builder import SOLID, Grid
 from maze.pacgums import Pacgum, SuperPacgum
 from ui.assets import Assets
 
-WALL = 4  # wall thickness, in pixels
+# The walls are drawn 3 times, thinner each time, to look carved:
+# dark edge, sandstone, light line. Each one is (color, half thickness).
+WALL_LAYERS = [((74, 34, 20), 5), ((190, 108, 68), 3), ((238, 178, 126), 1)]
+FLOOR_COLOR = (24, 13, 10)
+PACGUM_COLOR = (255, 214, 120)
 SPRITE_MARGIN = 5  # space between a cell's edge and its 30-pixel image
 MAZE_TOP = SCREEN_HEIGHT // 2 - 300
 
@@ -58,37 +62,47 @@ class LevelRenderer:
         self.draw_ghosts(ghosts)
 
     def draw_maze(self) -> None:
-        """Draw every cell of the maze."""
+        """Draw the floor, the stone blocks of the "42", then the walls."""
+        width = len(self.grid[0]) * CELL_SIZE
+        height = len(self.grid) * CELL_SIZE
+        pygame.draw.rect(self.screen, FLOOR_COLOR,
+                         (self.left, MAZE_TOP, width, height))
+
         for y, row in enumerate(self.grid):
             for x, cell in enumerate(row):
-                self.draw_cell(x, y, cell)
+                if cell == SOLID:
+                    self.screen.blit(self.assets.stone, self.to_pixels(x, y))
 
-    def draw_cell(self, x: int, y: int, cell: int) -> None:
-        """Draw one cell: a blue square with its black corridor.
+        # One layer at a time, so the walls join without a seam
+        for color, half in WALL_LAYERS:
+            for y, row in enumerate(self.grid):
+                for x, cell in enumerate(row):
+                    self.draw_walls(x, y, cell, color, half)
+
+    def draw_walls(self, x: int, y: int, cell: int,
+                   color: tuple[int, int, int], half: int) -> None:
+        """Draw one layer of the walls around a cell.
 
         Args:
             x: Column of the cell.
             y: Row of the cell.
             cell: Its wall number.
+            color: Color of the layer.
+            half: Half of its thickness, in pixels.
         """
         left, top = self.to_pixels(x, y)
-        square = pygame.Rect(left, top, CELL_SIZE, CELL_SIZE)
-        if cell == SOLID:
-            pygame.draw.rect(self.screen, "grey", square)
-            return
-
-        # Leave a blue border on each side that has a wall
-        up = WALL if cell & 1 else 0
-        right = WALL if cell & 2 else 0
-        down = WALL if cell & 4 else 0
-        side = WALL if cell & 8 else 0
-        pygame.draw.rect(self.screen, "dark blue", square)
-        pygame.draw.rect(self.screen, "black", (
-            left + WALL, top + up,
-            CELL_SIZE - 2 * WALL, CELL_SIZE - up - down))
-        pygame.draw.rect(self.screen, "black", (
-            left + side, top + WALL,
-            CELL_SIZE - side - right, CELL_SIZE - 2 * WALL))
+        left, top = left - half, top - half
+        thick, long = 2 * half, CELL_SIZE + 2 * half
+        if cell & 1:
+            pygame.draw.rect(self.screen, color, (left, top, long, thick))
+        if cell & 2:
+            pygame.draw.rect(self.screen, color,
+                             (left + CELL_SIZE, top, thick, long))
+        if cell & 4:
+            pygame.draw.rect(self.screen, color,
+                             (left, top + CELL_SIZE, long, thick))
+        if cell & 8:
+            pygame.draw.rect(self.screen, color, (left, top, thick, long))
 
     def draw_pacgums(self, pacgums: list[Pacgum]) -> None:
         """Draw the pacgums not eaten yet, super-pacgums larger.
@@ -101,7 +115,8 @@ class LevelRenderer:
                 left, top = self.to_pixels(*pacgum.position)
                 center = (left + CELL_SIZE // 2, top + CELL_SIZE // 2)
                 radius = 6 if isinstance(pacgum, SuperPacgum) else 3
-                pygame.draw.circle(self.screen, "yellow", center, radius)
+                pygame.draw.circle(self.screen, PACGUM_COLOR, center,
+                                   radius)
 
     def draw_player(self, player: Player) -> None:
         """Draw the player, facing the way it moves.
