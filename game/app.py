@@ -140,8 +140,6 @@ class App:
             self.state = State.MENU
         elif action == Action.RESUME:
             self.state = State.PLAYING
-        elif action == Action.SAVE_SCORE:
-            self.state = State.ENTER_NAME
         else:
             use_cheat(self.session, action)
             self.check_end()

@@ -17,7 +17,7 @@ RULES = [
     "- Eat an edible (blue) ghost for bonus points",
     "- Each level is timed; running out of time ends the game",
     "- Score, lives, level and time are shown at the top of the screen",
-    "- Press ESC to pause, save your score or go back to the menu",
+    "- Press ESC to pause, then continue or go back to the menu",
     "- When the game ends, enter your name to save your highscore",
     "- Cheat panel (right side in game) lets reviewers test features",
     "- Lives, scoring, timer and pacgums are set in the config file"
@@ -162,8 +162,7 @@ class PauseScreen(Screen):
         """Create the pause buttons."""
         super().__init__(screen, assets, [
             (CENTER_Y + 110, "Continue", Action.RESUME),
-            (CENTER_Y + 200, "Save and Quit", Action.SAVE_SCORE),
-            (CENTER_Y + 290, "Main Menu", Action.MENU)
+            (CENTER_Y + 200, "Main Menu", Action.MENU)
         ])
 
     def draw(self) -> None:

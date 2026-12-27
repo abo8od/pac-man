@@ -15,7 +15,6 @@ class Action(Enum):
     EXIT = auto()
     MENU = auto()
     RESUME = auto()
-    SAVE_SCORE = auto()
 
     # Cheats
     SKIP_LEVEL = auto()
