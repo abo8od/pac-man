@@ -56,12 +56,12 @@ Click the purple buttons during a level.
 
 | Cheat | Effect |
 |---|---|
-| Skip level | Win the current level |
-| Add extra life | One more life |
-| Freeze ghosts | Ghosts stop moving |
 | Invincibility | Ghosts cannot hurt you |
-| Pause timer | The time stops |
+| Freeze ghosts | Ghosts stop moving |
 | Speed boost | The player moves faster |
+| Pause timer | The time stops |
+| Add extra life | One more life |
+| Skip level | Win the current level |
 
 ### Packaged game
 

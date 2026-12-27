@@ -14,12 +14,12 @@ CHEAT_LEFT = CENTER_X + 520
 CHEAT_TOP = 192
 CHEAT_SPACING = 82
 CHEATS = [
-    ("SKIP LEVEL", Action.SKIP_LEVEL),
-    ("ADD EXTRA LIFE", Action.EXTRA_LIFE),
-    ("FREEZE GHOSTS", Action.FREEZE_GHOSTS),
     ("INVINCIBILITY", Action.INVINCIBLE),
+    ("FREEZE GHOSTS", Action.FREEZE_GHOSTS),
+    ("SPEED BOOST", Action.SPEED_BOOST),
     ("PAUSE TIMER", Action.PAUSE_TIMER),
-    ("SPEED BOOST", Action.SPEED_BOOST)
+    ("ADD EXTRA LIFE", Action.EXTRA_LIFE),
+    ("SKIP LEVEL", Action.SKIP_LEVEL)
 ]
 # These two act once, so they have no on/off light
 ONE_TIME_CHEATS = [Action.SKIP_LEVEL, Action.EXTRA_LIFE]
