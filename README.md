@@ -76,16 +76,17 @@ The config file is JSON. Lines that start with `#` are comments and are ignored.
 
 | Key | Default | Allowed values | Meaning |
 |---|---|---|---|
-| `highscore_filename` | `"highscores.json"` | Any text | File where the highscores are saved |
+| `highscore_filename` | `"highscores.json"` | A name ending in `.json`, not the config file | File where the highscores are saved |
 | `lives` | `3` | 1 to 13 | Lives at the start |
 | `pacgum` | `278` | 1 or more | Pacgums per level. If they do not all fit, the maze is filled and a warning is printed |
-| `points_per_pacgum` | `10` | 0 or more | Points for a pacgum |
-| `points_per_super_pacgum` | `50` | 0 or more | Points for a super-pacgum |
-| `points_per_ghost` | `200` | 0 or more | Points for a blue ghost |
+| `points_per_pacgum` | `10` | 0 to 10000 | Points for a pacgum |
+| `points_per_super_pacgum` | `50` | 0 to 10000 | Points for a super-pacgum |
+| `points_per_ghost` | `200` | 0 to 10000 | Points for a blue ghost |
 | `seed` | `42` | 1 or more | Maze of the first level |
 | `level_max_time` | `120` | 1 to 300 | Seconds per level |
 
-- A missing key or a wrong value prints a warning, and the default is used.
+- A missing key or a wrong type prints a warning, and the default is used.
+- A number that is too small or too big prints a warning, and the nearest allowed value is used.
 - A missing file or broken JSON prints an error, and all the defaults are used.
 - Unknown keys are ignored.
 - `seed` cannot be 0, because the maze package treats 0 as "random".
@@ -128,6 +129,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a pair of eyes, runs to its corner, waits, then comes back. When the player loses a life, all the ghosts go back to their corners.
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
+- **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` catches anything unexpected, so there is never a traceback.
 - **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
 

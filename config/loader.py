@@ -1,9 +1,11 @@
 """Read the JSON config file, with comments allowed."""
 
 import json
+import os
 from typing import Any, TextIO
 
-from config.validator import DEFAULT_CONFIG, validate_config
+from config.validator import DEFAULT_CONFIG, validate_config, warn
+from storage.paths import writable_path
 
 
 def load_config(filename: str) -> dict[str, Any]:
@@ -28,7 +30,28 @@ def load_config(filename: str) -> dict[str, Any]:
               f"({error}). Using default settings.")
         return dict(DEFAULT_CONFIG)
 
-    return validate_config(data)
+    config = validate_config(data)
+    if is_config_file(config["highscore_filename"], filename):
+        config["highscore_filename"] = DEFAULT_CONFIG["highscore_filename"]
+        warn("highscore_filename", "cannot be the config file",
+             config["highscore_filename"])
+    return config
+
+
+def is_config_file(highscore_filename: str, config_filename: str) -> bool:
+    """Check if saving the highscores would erase a config file.
+
+    Args:
+        highscore_filename: Where the highscores would be saved.
+        config_filename: The config file in use.
+
+    Returns:
+        True if it is the file in use, or the config.json of the game.
+    """
+    path = writable_path(highscore_filename)
+    return any(os.path.exists(config) and os.path.exists(path)
+               and os.path.samefile(path, config)
+               for config in (config_filename, writable_path("config.json")))
 
 
 def remove_comments(file: TextIO) -> str:

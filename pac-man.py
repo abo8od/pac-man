@@ -2,11 +2,16 @@
 
 import sys
 
-import pygame
-
 from config.loader import load_config
-from game.app import App
 from storage.paths import writable_path
+
+try:
+    import pygame
+
+    from game.app import App
+except ImportError as error:
+    print(f"Error: {error}. Run 'make install' first.")
+    sys.exit(1)
 
 
 def main() -> int:

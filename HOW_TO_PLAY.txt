@@ -28,8 +28,9 @@ CHEATS
 OPTIONS
   Edit "config.json" with any text editor, then start the game again.
   You can change the lives, the time per level, the number of pacgums,
-  the points and the maze of level 1 (seed). A wrong value is replaced
-  by its default.
+  the points and the maze of level 1 (seed). A number that is too big
+  or too small becomes the nearest allowed one. Any other wrong value
+  is replaced by its default.
 
 SCORES
   The 10 best scores are saved in "highscores.json" in this folder.
