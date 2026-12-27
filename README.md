@@ -103,7 +103,7 @@ The 10 best scores are saved in a JSON file, next to `pac-man.py` or next to the
 ```
 
 - When a run ends, the player types a name: up to 10 letters, digits or spaces. The score is added, the list is sorted, and only the 10 best are kept.
-- The file is read again each time the highscore screen opens.
+- The scores are loaded when the game starts and saved when a run ends.
 - A missing or broken file counts as an empty list. Bad entries are skipped with a warning.
 
 **Why JSON?** The file is tiny, easy to read and check by hand, and Python can handle it without another dependency.

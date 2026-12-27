@@ -8,7 +8,7 @@ import pygame
 from game.cheats import use_cheat
 from game.session import Session, Status
 from game.settings import FPS, SCREEN_HEIGHT, SCREEN_WIDTH
-from storage.highscores import (MAX_NAME_LENGTH, Highscore, add_highscore,
+from storage.highscores import (MAX_NAME_LENGTH, add_highscore,
                                 is_name_character, load_highscores)
 from storage.paths import writable_path
 from ui.assets import Assets
@@ -65,7 +65,7 @@ class App:
         self.state = State.MENU
         self.cheats: set[Action] = set()
         self.session = Session(config, self.cheats)
-        self.scores: list[Highscore] = []
+        self.scores = load_highscores(self.highscore_path)
         self.name = ""
 
     def run(self) -> None:
@@ -132,7 +132,6 @@ class App:
         elif action == Action.INSTRUCTIONS:
             self.state = State.INSTRUCTIONS
         elif action == Action.HIGHSCORES:
-            self.scores = load_highscores(self.highscore_path)
             self.state = State.HIGHSCORES
         elif action == Action.EXIT:
             self.state = State.CLOSED
@@ -165,8 +164,9 @@ class App:
             self.name = self.name[:-1]
         elif event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
             if self.name:
-                add_highscore(self.highscore_path, self.name,
-                              self.session.player.score)
+                self.scores = add_highscore(
+                    self.highscore_path, self.scores,
+                    (self.name, self.session.player.score))
                 self.state = State.MENU
         elif (len(self.name) < MAX_NAME_LENGTH
                 and is_name_character(event.unicode)):

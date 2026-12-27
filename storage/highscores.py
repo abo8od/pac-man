@@ -100,12 +100,18 @@ def save_highscores(path: str, scores: list[Highscore]) -> None:
         print(f"Highscore error: cannot save '{path}' ({error}).")
 
 
-def add_highscore(path: str, name: str, score: int) -> None:
-    """Add a score to the file if it is in the 10 best.
+def add_highscore(path: str, scores: list[Highscore],
+                  new: Highscore) -> list[Highscore]:
+    """Add a score if it is in the 10 best, and save the file.
 
     Args:
         path: The highscore file.
-        name: Name of the player.
-        score: Final score.
+        scores: The scores so far.
+        new: The name and score to add.
+
+    Returns:
+        The new 10 best scores, highest first.
     """
-    save_highscores(path, keep_best(load_highscores(path) + [(name, score)]))
+    best = keep_best(scores + [new])
+    save_highscores(path, best)
+    return best
