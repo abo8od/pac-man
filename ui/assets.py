@@ -91,31 +91,6 @@ def load_font(name: str, size: int) -> pygame.font.Font:
         raise AssetError(f"cannot load font '{path}': {error}") from error
 
 
-def load_animation(folder: str) -> list[pygame.Surface]:
-    """Load all the images of a folder, sorted by name.
-
-    Args:
-        folder: Path inside the assets folder.
-
-    Returns:
-        The images, in order.
-
-    Raises:
-        AssetError: If the folder is missing or has no PNG image.
-    """
-    path = resource_path(os.path.join("assets", folder))
-    try:
-        names = sorted(os.listdir(path))
-    except OSError as error:
-        raise AssetError(f"cannot open folder '{path}': {error}") from error
-
-    frames = [load_image(os.path.join(folder, name))
-              for name in names if name.endswith(".png")]
-    if not frames:
-        raise AssetError(f"no image in folder '{path}'")
-    return frames
-
-
 class Assets:
     """All the images and fonts. Create the game window first."""
 
@@ -149,7 +124,6 @@ class Assets:
         self.heart = load_image("menu/heart.png")
         self.game_over = load_image("menu/game_over.png")
         self.you_win = load_image("menu/you_win.png")
-        self.end_animation = load_animation("menu/gif")
 
         # Fonts
         self.menu_font = load_font("Comfortaa-Regular.otf", 30)

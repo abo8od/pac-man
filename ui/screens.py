@@ -176,9 +176,8 @@ class EndScreen(Screen):
     """Game over or victory, where the player enters a name."""
 
     def __init__(self, screen: pygame.Surface, assets: Assets) -> None:
-        """Start the animation. This screen has no button."""
+        """Create the screen. It has no button."""
         super().__init__(screen, assets, [])
-        self.tick = 0
 
     def draw(self, name: str, score: int, has_won: bool) -> None:
         """Draw the result, the score and the name box.
@@ -197,15 +196,7 @@ class EndScreen(Screen):
                              (CENTER_X - 350, CENTER_Y - 650))
         self.draw_centered(f"final score: {score}", self.assets.level_font,
                            "yellow", CENTER_Y - 90)
-        self.draw_animation()
         self.draw_name_box(name)
-
-    def draw_animation(self) -> None:
-        """Draw the dancing ghosts, changing image every 3 frames."""
-        frames = self.assets.end_animation
-        self.screen.blit(frames[self.tick // 3 % len(frames)],
-                         (CENTER_X - 250, CENTER_Y + 170))
-        self.tick += 1
 
     def draw_name_box(self, name: str) -> None:
         """Draw the typed name in a box, or a hint if it is empty.
