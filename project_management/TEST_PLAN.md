@@ -1,6 +1,6 @@
 # Acceptance Test Plan
 
-"Script" means the test was run by a temporary script during the refactoring, without a real screen. These scripts are not in the repository.
+"Script" means the test was run by a temporary script during development, without a real screen. These scripts are not in the repository.
 
 **TODO for the team:** play each test on a real screen and write the date in the last column.
 
@@ -57,8 +57,6 @@
 | Change `config.json` next to the program | The new settings are used | OK (Linux) | |
 | Save a score, close, open again | The score is still there | | |
 
-## Comparison with the first version
+## Full run
 
-A script played the old and new versions together with the same random numbers. Positions, score, lives, ghosts and pacgums were the same on about 332,000 frames. This was done before the eyes of eaten ghosts and the fixes of phase 8, which change the game on purpose.
-
-At the end, a bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config (278 pacgums, 120 seconds). It had at least 34 seconds left after each of the first 9 levels. The full game also ran on Python 3.10.
+A bot with the invincibility cheat finished all 10 levels in 10 games out of 10 with the default config (278 pacgums, 120 seconds). It had at least 34 seconds left after each of the first 9 levels. The full game also ran on Python 3.10.

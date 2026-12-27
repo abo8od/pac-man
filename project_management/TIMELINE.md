@@ -1,18 +1,6 @@
 # Timeline
 
-## First version (July to August 2026)
-
-These dates come from the git history of the first repository.
-
-| Dates | Work |
-|---|---|
-| July 21 to 26 | Project skeleton, config file, first use of the maze package |
-| July 28 to August 7 | Menus, first ghosts, pacgums and maze drawing |
-| August 17 to 22 | Instructions screen, ghost states, highscores, lives |
-| August 22 to 25 | Smooth movement, name entry, cheats, bug fixes, flake8 and mypy |
-| August 25 to 26 | Ghost speed tuning, exact collisions, clean error messages |
-
-## Refactoring (December 2026)
+## Development (December 2026)
 
 These dates come from the git history of this repository.
 
@@ -35,8 +23,6 @@ These dates come from the git history of this repository.
 
 - The order of the phases did not change.
 - The eyes of eaten ghosts were not in the plan. The idea came from playing the first playable version, so it was added before phase 7.
-- Some old bugs were planned for phase 8 but disappeared earlier, because the new structure does not allow them. See [RISK_ANALYSIS.md](RISK_ANALYSIS.md).
-
-- One more bug was found in phase 8: a ghost near the middle could take all the lives at once.
+- One more bug was found in phase 8: a ghost near the middle could take all the lives at once. See [RISK_ANALYSIS.md](RISK_ANALYSIS.md).
 
 **TODO for the team:** add the date of the Itch.io upload and of the defense.

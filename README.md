@@ -8,7 +8,7 @@ A Pac-Man game written in Python with Pygame. You move through a maze, eat every
 
 The goal of the project is to build a complete game with a clean object-oriented structure: a safe config file, saved highscores, a full set of screens, a cheat mode for reviewers and a packaged version that runs without Python.
 
-This repository is a refactored version of our first Pac-Man. The rules are the same, but the code was reorganized and the images are new, inspired by Petra. See [project_management/](project_management/) for how it was done.
+The images are inspired by Petra. See [project_management/](project_management/) for how the project was organized.
 
 **Main features**
 
@@ -91,7 +91,7 @@ The config file is JSON. Lines that start with `#` are comments and are ignored.
 - Unknown keys are ignored.
 - `seed` cannot be 0, because the maze package treats 0 as "random".
 
-**Why 278 pacgums?** It fills the whole maze, like the original game. A 20x15 maze has 300 cells: 18 are the "42" logo and 4 are corners with a super-pacgum, so 278 are left. A full maze takes longer to clear, so each level lasts 120 seconds.
+**Why 278 pacgums?** It fills the whole maze, like the arcade game. A 20x15 maze has 300 cells: 18 are the "42" logo and 4 are corners with a super-pacgum, so 278 are left. A full maze takes longer to clear, so each level lasts 120 seconds.
 
 **The levels are in the code**, in `game/settings.py`: a list of 10 maze sizes, all 20x15.
 
@@ -178,7 +178,7 @@ classDiagram
 
 ## Project Management
 
-The project was refactored in phases. Each phase had one goal and was approved before the next one started. The code was checked with flake8 and mypy, and compared with the first version of the game.
+The project was built in phases. Each phase had one goal and was approved before the next one started. The code was checked with flake8 and mypy, and tested with temporary scripts.
 
 All the documents are in [project_management/](project_management/):
 
@@ -200,16 +200,15 @@ The fonts are Comfortaa and Montserrat. Their licenses are in `assets/fonts/`.
 
 ### How AI was used
 
-**In the first version of the game**, AI tools helped with drawing positions and image sizes, with rewriting conditions to respect flake8, and with documentation templates.
+The project started from our team's own earlier Pac-Man game, written by `aabu-hai` and `ahmaomar`. We set the requirements, made the design choices (such as the number of pacgums, levels in the code and the eyes of eaten ghosts) and approved each phase.
 
-**In this refactored version**, we used Claude (Anthropic), and it did a large part of the work:
+Claude (Anthropic) wrote most of the current code from that base, tested it and drafted the documents:
 
-- It analyzed the first version against the subject and proposed the plan in phases.
-- It wrote the refactored code of every folder, starting from our first version. The config loader and validator started from our own commits in this repository.
-- It wrote the scripts that compared the old and new versions, and drafted this README and the project documents.
-
-- It cleaned and resized the new images, and made the eyes of eaten ghosts from the blue ghost.
+- It checked the project against the subject and proposed the plan in phases.
+- It wrote most of the code, in every folder. The config loader and validator started from our own commits in this repository.
+- It wrote the temporary test scripts, and drafted this README and the project documents.
+- It cleaned and resized the images, and made the eyes of eaten ghosts from the blue ghost.
 
 The 3 images of the player were generated with Google Gemini.
 
-We gave the requirements, made the choices (such as the number of pacgums, levels in the code and the eyes of eaten ghosts) and approved each phase. The commits written by Claude have "Claude" as their author.
+The commits written by Claude have "Claude" as their author.
