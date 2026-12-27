@@ -31,49 +31,46 @@ def get_next_cell(grid: Grid, cell: Cell, direction: str) -> Cell | None:
     return x + step_x, y + step_y
 
 
-def next_tick(tick: int, last: int) -> int:
-    """Count frames from 1 to last, then start again at 1.
-
-    Args:
-        tick: Current count.
-        last: Number of frames in the cycle.
-
-    Returns:
-        The next count.
-    """
-    return 1 if tick >= last else tick + 1
-
-
 class Entity:
     """Something that moves in the maze, one cell at a time."""
 
-    def __init__(self, grid: Grid, start: Cell) -> None:
+    def __init__(self, grid: Grid, start: Cell, frames: int) -> None:
         """Place the entity in the maze.
 
         Args:
             grid: The maze.
             start: Its first cell, where it also respawns.
+            frames: Frames it needs to move by one cell.
         """
         self.grid = grid
         self.start = start
         self.position = start
         # The cell it comes from, used to slide between two cells
         self.previous = start
+        self.frames = frames
+        self.tick = 0  # frames spent on the current move
+
+    def next_frame(self) -> bool:
+        """Count one more frame of the current move.
+
+        Returns:
+            True if the last move is over, so a new one starts.
+        """
+        self.tick = 1 if self.tick >= self.frames else self.tick + 1
+        return self.tick == 1
 
     def go_to_start(self) -> None:
         """Put the entity back on its first cell."""
         self.position = self.start
         self.previous = self.start
 
-    def get_exact_position(self, progress: float) -> tuple[float, float]:
+    def get_exact_position(self) -> tuple[float, float]:
         """Get the position between the previous and the current cell.
-
-        Args:
-            progress: 0 is the previous cell, 1 is the current one.
 
         Returns:
             The (x, y) position in cells, with decimals.
         """
+        progress = self.tick / self.frames
         old_x, old_y = self.previous
         x, y = self.position
         return (old_x + (x - old_x) * progress,

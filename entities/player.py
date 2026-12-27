@@ -1,6 +1,7 @@
 """The player: movement, lives and score."""
 
 from entities.entity import Cell, Entity, get_next_cell
+from game.settings import PLAYER_BOOST_FRAMES, PLAYER_FRAMES
 from maze.builder import SOLID, Grid
 
 # Number of images in the walking animation
@@ -34,12 +35,22 @@ class Player(Entity):
             lives: Lives left.
             score: Points already earned in earlier levels.
         """
-        super().__init__(grid, find_center(grid))
+        super().__init__(grid, find_center(grid), PLAYER_FRAMES)
         self.lives = lives
         self.score = score
         self.direction = ""  # empty until the first key press
         self.next_direction = ""
         self.frame = 0
+
+    def update(self, has_boost: bool) -> None:
+        """Play one frame. The speed only changes between two moves.
+
+        Args:
+            has_boost: True with the speed cheat.
+        """
+        if self.next_frame():
+            self.frames = PLAYER_BOOST_FRAMES if has_boost else PLAYER_FRAMES
+            self.move()
 
     def move(self) -> None:
         """Move one cell, or stay in place if a wall blocks the way.

@@ -44,19 +44,17 @@ class LevelRenderer:
         return self.left + x * CELL_SIZE, MAZE_TOP + y * CELL_SIZE
 
     def draw(self, pacgums: list[Pacgum], player: Player,
-             ghosts: list[Ghost], player_progress: float) -> None:
+             ghosts: list[Ghost]) -> None:
         """Draw the whole level.
 
         Args:
             pacgums: The pacgums of the level.
             player: The player.
             ghosts: The ghosts.
-            player_progress: How far the player is between two cells,
-                from 0 to 1.
         """
         self.draw_maze()
         self.draw_pacgums(pacgums)
-        self.draw_player(player, player_progress)
+        self.draw_player(player)
         self.draw_ghosts(ghosts)
 
     def draw_maze(self) -> None:
@@ -105,18 +103,17 @@ class LevelRenderer:
                 radius = 6 if isinstance(pacgum, SuperPacgum) else 3
                 pygame.draw.circle(self.screen, "yellow", center, radius)
 
-    def draw_player(self, player: Player, progress: float) -> None:
+    def draw_player(self, player: Player) -> None:
         """Draw the player, facing the way it moves.
 
         Args:
             player: The player.
-            progress: From 0 to 1, between its two cells.
         """
         if player.direction:
             image = self.assets.player[player.direction][player.frame]
         else:
             image = self.assets.player["L"][0]
-        self.draw_sprite(image, player.get_exact_position(progress))
+        self.draw_sprite(image, player.get_exact_position())
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
         """Draw the ghosts. An eaten ghost is only a pair of eyes.
@@ -129,8 +126,7 @@ class LevelRenderer:
                 image = self.assets.blue_ghost
             elif ghost.is_eaten():
                 image = self.assets.eyes
-            position = ghost.get_exact_position(ghost.get_progress())
-            self.draw_sprite(image, position)
+            self.draw_sprite(image, ghost.get_exact_position())
 
     def draw_sprite(self, image: pygame.Surface,
                     position: tuple[float, float]) -> None:

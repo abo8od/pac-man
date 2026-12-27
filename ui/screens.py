@@ -5,7 +5,7 @@ import pygame
 from game.settings import SCREEN_HEIGHT, SCREEN_WIDTH
 from storage.highscores import Highscore
 from ui.assets import Assets
-from ui.buttons import Action, create_menu_button
+from ui.buttons import Action, Button
 
 CENTER_X = SCREEN_WIDTH // 2
 CENTER_Y = SCREEN_HEIGHT // 2
@@ -42,7 +42,8 @@ class Screen:
         self.screen = screen
         self.assets = assets
         self.buttons = [
-            create_menu_button(assets, CENTER_X, top, text, action)
+            Button(pygame.Rect(CENTER_X - 162, top, 324, 56),
+                   assets.yellow_button, assets.menu_font, text, action)
             for top, text, action in buttons
         ]
 

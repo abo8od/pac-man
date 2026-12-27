@@ -5,8 +5,7 @@ import random
 from collections import deque
 from enum import Enum
 
-from entities.entity import (DIRECTIONS, Cell, Entity, get_next_cell,
-                             next_tick)
+from entities.entity import DIRECTIONS, Cell, Entity, get_next_cell
 from game.settings import EYES_FRAMES, FPS, GHOST_FRAMES
 from maze.builder import Grid
 from maze.pacgums import get_corners
@@ -38,27 +37,15 @@ class Ghost(Entity):
             is_hunter: True to follow the player.
             level: Higher levels give shorter timers.
         """
-        super().__init__(grid, start)
+        super().__init__(grid, start, GHOST_FRAMES)
         self.is_hunter = is_hunter
         self.state = GhostState.CHASING
         # Frames since the state changed. They stop during the pause.
         self.state_frames = 0
 
-        # Frames spent on the current move, and frames it needs
-        self.tick = 0
-        self.frames = GHOST_FRAMES
-
         # Timers in seconds
         self.edible_time = max(5, 10 - level * 0.5)
         self.respawn_time = max(1, (4 if is_hunter else 8) - level * 0.5)
-
-    def get_progress(self) -> float:
-        """Get how far the ghost is between two cells.
-
-        Returns:
-            From 0 to 1.
-        """
-        return self.tick / self.frames
 
     def is_eaten(self) -> bool:
         """Check if only the eyes are left.
@@ -75,8 +62,7 @@ class Ghost(Entity):
             player_cell: Where the player is.
         """
         self.state_frames += 1
-        self.tick = next_tick(self.tick, self.frames)
-        if self.tick == 1:
+        if self.next_frame():
             self.play_turn(player_cell)
 
     def play_turn(self, player_cell: Cell) -> None:
@@ -118,7 +104,7 @@ class Ghost(Entity):
         """Become a pair of eyes, faster than a normal ghost."""
         self.state = GhostState.GOING_HOME
         # Finish the current move at the new speed, from the same place
-        self.tick = math.ceil(self.get_progress() * EYES_FRAMES)
+        self.tick = math.ceil(self.tick / self.frames * EYES_FRAMES)
         self.frames = EYES_FRAMES
 
     def go_home(self) -> None:

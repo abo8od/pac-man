@@ -3,11 +3,10 @@
 from enum import Enum, auto
 from typing import Any
 
-from entities.entity import next_tick
 from entities.ghost import create_ghosts
 from entities.player import Player
 from game.collisions import eat_pacgums, touch_ghosts
-from game.settings import FPS, LEVELS, PLAYER_BOOST_FRAMES, PLAYER_FRAMES
+from game.settings import FPS, LEVELS
 from maze.builder import build_maze, get_level_seed
 from maze.pacgums import place_pacgums
 from ui.buttons import Action
@@ -34,8 +33,6 @@ class Session:
         self.config = config
         self.cheats = cheats
         self.status = Status.PLAYING
-        self.player_frames = PLAYER_FRAMES
-        self.player_tick = 0
         self.timer_tick = 0
         self.start_level(0, config["lives"], 0)
 
@@ -66,25 +63,15 @@ class Session:
             self.start_level(self.level_index + 1, self.player.lives,
                              self.player.score)
 
-    def get_player_progress(self) -> float:
-        """Get how far the player is between two cells.
-
-        Returns:
-            From 0 to 1.
-        """
-        return self.player_tick / self.player_frames
-
     def update(self) -> None:
         """Play one frame."""
         self.move_everyone()
-        position = self.player.get_exact_position(self.get_player_progress())
-
-        eat_pacgums(self.player, position, self.pacgums, self.ghosts)
+        eat_pacgums(self.player, self.pacgums, self.ghosts)
         if all(pacgum.eaten for pacgum in self.pacgums):
             self.next_level()
             return
 
-        touch_ghosts(self.player, position, self.ghosts,
+        touch_ghosts(self.player, self.ghosts,
                      self.config["points_per_ghost"],
                      Action.INVINCIBLE in self.cheats)
         self.update_timer()
@@ -92,23 +79,19 @@ class Session:
             self.status = Status.LOST
 
     def move_everyone(self) -> None:
-        """Start a new move each time the previous one is finished."""
+        """Move the ghosts, then the player."""
         for ghost in self.ghosts:
             if Action.FREEZE_GHOSTS in self.cheats:
                 ghost.freeze()
             else:
                 ghost.update(self.player.position)
 
-        self.player_tick = next_tick(self.player_tick, self.player_frames)
-        if self.player_tick == 1:
-            # The speed only changes between two moves
-            has_boost = Action.SPEED_BOOST in self.cheats
-            self.player_frames = (PLAYER_BOOST_FRAMES if has_boost
-                                  else PLAYER_FRAMES)
-            self.player.move()
+        self.player.update(Action.SPEED_BOOST in self.cheats)
 
     def update_timer(self) -> None:
         """Remove one second every FPS frames."""
-        self.timer_tick = next_tick(self.timer_tick, FPS)
-        if self.timer_tick == FPS and Action.PAUSE_TIMER not in self.cheats:
-            self.time_left -= 1
+        self.timer_tick += 1
+        if self.timer_tick == FPS:
+            self.timer_tick = 0
+            if Action.PAUSE_TIMER not in self.cheats:
+                self.time_left -= 1

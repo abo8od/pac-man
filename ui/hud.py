@@ -4,7 +4,7 @@ import pygame
 
 from game.settings import SCREEN_WIDTH
 from ui.assets import Assets
-from ui.buttons import Action, create_cheat_button
+from ui.buttons import Action, Button
 
 CENTER_X = SCREEN_WIDTH // 2
 HUD_TOP = 40
@@ -98,8 +98,10 @@ class CheatPanel:
         """
         self.screen = screen
         self.buttons = [
-            create_cheat_button(assets, CHEAT_LEFT,
-                                CHEAT_TOP + i * CHEAT_SPACING, text, action)
+            Button(pygame.Rect(CHEAT_LEFT, CHEAT_TOP + i * CHEAT_SPACING,
+                               364, 56),
+                   assets.purple_button, assets.menu_font, text, action,
+                   margin=30)
             for i, (text, action) in enumerate(CHEATS)
         ]
 
