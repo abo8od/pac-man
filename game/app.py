@@ -8,7 +8,6 @@ import pygame
 from game.cheats import use_cheat
 from game.session import Session, Status
 from game.settings import FPS, SCREEN_HEIGHT, SCREEN_WIDTH
-from maze.pacgums import SuperPacgum
 from storage.highscores import (MAX_NAME_LENGTH, add_highscore,
                                 is_name_character, load_highscores)
 from storage.paths import writable_path
@@ -18,7 +17,6 @@ from ui.hud import CheatPanel, Hud
 from ui.renderer import LevelRenderer
 from ui.screens import (EndScreen, HighscoresScreen, InstructionsScreen,
                         MenuScreen, PauseScreen)
-from ui.sounds import Sounds
 
 # Arrow keys and WASD
 MOVE_KEYS = {
@@ -56,7 +54,6 @@ class App:
         pygame.display.set_caption("Pac-Man")
 
         self.assets = Assets()
-        self.sounds = Sounds()
         self.menu = MenuScreen(self.screen, self.assets)
         self.instructions = InstructionsScreen(self.screen, self.assets)
         self.highscores = HighscoresScreen(self.screen, self.assets)
@@ -79,20 +76,10 @@ class App:
                 self.handle_event(event)
             if self.state == State.PLAYING:
                 self.session.update()
-                self.play_sounds()
                 self.check_end()
             self.draw()
             pygame.display.update()
             clock.tick(FPS)
-
-    def play_sounds(self) -> None:
-        """Play the sound of what was just eaten. A ghost comes first."""
-        if self.session.ate_ghost:
-            self.sounds.play_ghost()
-        elif isinstance(self.session.eaten_pacgum, SuperPacgum):
-            self.sounds.play_super_pacgum()
-        elif self.session.eaten_pacgum:
-            self.sounds.play_pacgum()
 
     def check_end(self) -> None:
         """Ask for the name once the run is won or lost."""
