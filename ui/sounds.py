@@ -4,7 +4,8 @@ import os
 
 import pygame
 
-from game.settings import GHOST_VOLUME, PACGUM_VOLUME, SUPER_PACGUM_VOLUME
+from game.settings import (FADE_TIME, GHOST_VOLUME, PACGUM_VOLUME,
+                           SUPER_PACGUM_VOLUME)
 from storage.paths import resource_path
 
 
@@ -29,10 +30,11 @@ def load_sound(name: str, volume: float) -> pygame.mixer.Sound | None:
 
 
 class Sounds:
-    """The sounds of the game. Only one plays at a time."""
+    """The sounds of the game. A new one replaces the current one."""
 
     def __init__(self) -> None:
         """Load the sounds, or stay silent if there is no speaker."""
+        self.channel = 0  # the one in use, 0 or 1
         self.ghost: pygame.mixer.Sound | None = None
         self.pacgum: pygame.mixer.Sound | None = None
         self.super_pacgum: pygame.mixer.Sound | None = None
@@ -46,19 +48,27 @@ class Sounds:
                                        SUPER_PACGUM_VOLUME)
 
     def play_ghost(self) -> None:
-        """Play the ghost sound now, even if another sound is playing."""
-        if self.ghost:
-            pygame.mixer.Channel(0).play(self.ghost)
+        """Play the ghost sound."""
+        self.play(self.ghost)
 
     def play_super_pacgum(self) -> None:
-        """Play the super-pacgum sound now, like the ghost sound."""
-        if self.super_pacgum:
-            pygame.mixer.Channel(0).play(self.super_pacgum)
+        """Play the super-pacgum sound."""
+        self.play(self.super_pacgum)
 
     def play_pacgum(self) -> None:
-        """Play the pacgum sound, unless another sound is playing.
+        """Play the pacgum sound."""
+        self.play(self.pacgum)
 
-        A pacgum is eaten every 0.2 seconds, much faster than the sound.
+    def play(self, sound: pygame.mixer.Sound | None) -> None:
+        """Stop the current sound and start a new one.
+
+        A sound cut at once makes a click. So the old one fades out very
+        quickly, while the new one starts on the other channel.
+
+        Args:
+            sound: The sound to play, or None to do nothing.
         """
-        if self.pacgum and not pygame.mixer.Channel(0).get_busy():
-            pygame.mixer.Channel(0).play(self.pacgum)
+        if sound:
+            pygame.mixer.Channel(self.channel).fadeout(FADE_TIME)
+            self.channel = 1 - self.channel
+            pygame.mixer.Channel(self.channel).play(sound)

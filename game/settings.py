@@ -20,6 +20,7 @@ TOUCH_DISTANCE = 0.3
 GHOST_VOLUME = 1.0
 SUPER_PACGUM_VOLUME = 1.0
 PACGUM_VOLUME = 0.5  # lower, because it plays all the time
+FADE_TIME = 40  # milliseconds to stop a sound without a click
 
 # Maze size of each level, in cells: (width, height)
 LEVELS: list[tuple[int, int]] = [
