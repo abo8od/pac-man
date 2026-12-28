@@ -16,6 +16,11 @@ EATEN_FRAMES = 6  # an eaten ghost running home
 # A ghost touches the player closer than this, in cells
 TOUCH_DISTANCE = 0.3
 
+# Sound volumes, from 0.0 (silent) to 1.0 (as recorded)
+GHOST_VOLUME = 1.0
+SUPER_PACGUM_VOLUME = 1.0
+PACGUM_VOLUME = 0.5  # lower, because it plays all the time
+
 # Maze size of each level, in cells: (width, height)
 LEVELS: list[tuple[int, int]] = [
     (20, 15),
