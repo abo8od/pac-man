@@ -15,7 +15,7 @@ The project focuses on building a complete game with a clean object-oriented arc
 **Main features**
 
 - 10 levels: the first maze is always the same, the others are random
-- 4 ghosts that chase, run away when blue, and run home as eyes when eaten
+- 4 ghosts that chase, run away when blue, and run home as a funnel (المحقان) when eaten
 - Score, lives, level and time always on the screen
 - Pause menu, victory and game over screens, top 10 highscores
 - 6 cheats to test everything quickly
@@ -128,7 +128,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 
 - **Movement:** the player and the ghosts are always on a cell and move one cell at a time. They also remember the previous cell, so they can be drawn sliding between the two. The player needs 12 frames per cell and a ghost 30, at 60 frames per second.
 - **Turning:** the last key is remembered, and the player turns as soon as that way is open.
-- **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a pair of eyes, runs to its corner, waits, then comes back. When the player loses a life, all the ghosts go back to their corners.
+- **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a green funnel ("المحقان"), runs to its corner, waits, then comes back. When the player loses a life, all the ghosts go back to their corners.
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
 - **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.

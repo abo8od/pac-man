@@ -6,7 +6,7 @@ from collections import deque
 from enum import Enum
 
 from entities.entity import DIRECTIONS, Cell, Entity, get_next_cell
-from game.settings import EYES_FRAMES, FPS, GHOST_FRAMES
+from game.settings import EATEN_FRAMES, FPS, GHOST_FRAMES
 from maze.builder import Grid
 from maze.pacgums import get_corners
 
@@ -16,8 +16,8 @@ class GhostState(Enum):
 
     CHASING = "chasing"
     ESCAPING = "escaping"  # blue, can be eaten
-    GOING_HOME = "going home"  # eaten, only eyes, running to its corner
-    RESPAWNING = "respawning"  # eyes waiting in the corner
+    GOING_HOME = "going home"  # eaten, a funnel running to its corner
+    RESPAWNING = "respawning"  # a funnel waiting in the corner
 
 
 class Ghost(Entity):
@@ -48,7 +48,7 @@ class Ghost(Entity):
         self.respawn_time = max(1, (4 if is_hunter else 8) - level * 0.5)
 
     def is_eaten(self) -> bool:
-        """Check if only the eyes are left.
+        """Check if the ghost is a funnel.
 
         Returns:
             True until the ghost is back to life.
@@ -101,11 +101,11 @@ class Ghost(Entity):
         self.frames = GHOST_FRAMES
 
     def get_eaten(self) -> None:
-        """Become a pair of eyes, faster than a normal ghost."""
+        """Become a funnel, faster than a normal ghost."""
         self.state = GhostState.GOING_HOME
         # Finish the current move at the new speed, from the same place
-        self.tick = math.ceil(self.tick / self.frames * EYES_FRAMES)
-        self.frames = EYES_FRAMES
+        self.tick = math.ceil(self.tick / self.frames * EATEN_FRAMES)
+        self.frames = EATEN_FRAMES
 
     def go_home(self) -> None:
         """Take one step to the corner, or start waiting if it is there."""

@@ -132,7 +132,7 @@ class LevelRenderer:
         self.draw_sprite(image, player.get_exact_position())
 
     def draw_ghosts(self, ghosts: list[Ghost]) -> None:
-        """Draw the ghosts. An eaten ghost is only a pair of eyes.
+        """Draw the ghosts. An eaten ghost is a funnel.
 
         Args:
             ghosts: The ghosts, in the order of their images.
@@ -141,7 +141,7 @@ class LevelRenderer:
             if ghost.state == GhostState.ESCAPING:
                 image = self.assets.blue_ghost
             elif ghost.is_eaten():
-                image = self.assets.eyes
+                image = self.assets.funnel
             self.draw_sprite(image, ghost.get_exact_position())
 
     def draw_sprite(self, image: pygame.Surface,

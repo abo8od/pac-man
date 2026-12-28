@@ -21,7 +21,7 @@ Testing was performed throughout development using temporary scripts and manual 
 |---|---|---|---|
 | Move with arrows and with WASD | The player follows and never crosses a wall | OK | |
 | Eat a pacgum, then a super-pacgum | +10, then +50 and the ghosts turn blue | OK | |
-| Eat a blue ghost | +200, eyes run to the corner, then the ghost comes back | OK | |
+| Eat a blue ghost | +200, a funnel runs to the corner, then the ghost comes back | OK | |
 | Touch a normal ghost | One life less, back to the middle, ghosts back to their corners | OK | |
 | Stay still in the middle until a ghost comes | Only one life is lost each time | OK | |
 | Clear a level | Next level, same score and lives | OK | |

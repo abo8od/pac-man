@@ -107,7 +107,7 @@ class Assets:
         self.ghosts = [load_image(f"ghosts/{name}.png")
                        for name in GHOST_NAMES]
         self.blue_ghost = load_image("ghosts/blue_ghost.png")
-        self.eyes = load_image("ghosts/eyes.png")
+        self.funnel = load_image("ghosts/funnel.png")
 
         # Maze: one block of the "42" logo, and what the player eats
         self.stone = load_image("maze/stone.png").convert()
