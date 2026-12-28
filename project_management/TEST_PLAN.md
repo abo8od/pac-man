@@ -13,7 +13,6 @@ Testing was performed throughout development using temporary scripts and manual 
 | 1000 pacgums | Warning, and the maze is filled with 278 | OK | |
 | Wrong type, 0 lives, unknown key | Warning for bad values, unknown key ignored | OK | |
 | Rename an image, then start | Error message, no traceback | OK | |
-| Rename a sound, or start without a sound device | Warning, the game runs silently | OK | |
 | Uninstall the maze package, then start | Message asking to run `make install` | OK | |
 
 ## Playing
@@ -23,7 +22,6 @@ Testing was performed throughout development using temporary scripts and manual 
 | Move with arrows and with WASD | The player follows and never crosses a wall | OK | |
 | Eat a pacgum, then a super-pacgum | +10, then +50 and the ghosts turn blue | OK | |
 | Eat a blue ghost | +200, a funnel runs to the corner, then the ghost comes back | OK | |
-| Eat pacgums, a super-pacgum, then a blue ghost | Each has its sound, and a new sound replaces the current one | OK | |
 | Touch a normal ghost | One life less, back to the middle, ghosts back to their corners | OK | |
 | Stay still in the middle until a ghost comes | Only one life is lost each time | OK | |
 | Clear a level | Next level, same score and lives | OK | |

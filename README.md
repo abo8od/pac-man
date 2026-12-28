@@ -134,7 +134,6 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` handles unexpected errors and displays a clear error message instead of exposing an unhandled traceback.
 - **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
-- **Sounds:** there is one for eating a ghost, a super-pacgum and a pacgum, all in `assets/sounds/`. Each new sound starts at once and replaces the current one, which fades out in 40 milliseconds to avoid a click. The volumes are in `game/settings.py`. Without a sound device or a sound file, the game prints a warning and runs silently.
 - **Pacgums:** a pacgum is a ka'ak bread called "كعك عويص من الي بفوش", and a super-pacgum is a larger bottle called "سوفين". The instructions screen shows both names. They are saved as images, because the game fonts have no Arabic letters.
 
 ## General Software Architecture
@@ -145,7 +144,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 | `maze/` | Build the maze, place the pacgums | `build_maze`, `Pacgum`, `SuperPacgum` |
 | `entities/` | Player and ghost rules, no drawing | `Entity`, `Player`, `Ghost` |
 | `game/` | One run of the game and the main loop | `App`, `Session`, `use_cheat` |
-| `ui/` | Everything that is drawn or heard | `Assets`, `Sounds`, `LevelRenderer`, `Screen`, `Hud`, `Button` |
+| `ui/` | Everything that is drawn | `Assets`, `LevelRenderer`, `Screen`, `Hud`, `Button` |
 | `storage/` | Files and saved scores | `load_highscores`, `add_highscore` |
 
 ```mermaid

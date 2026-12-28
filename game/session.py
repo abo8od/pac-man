@@ -8,7 +8,7 @@ from entities.player import Player
 from game.collisions import eat_pacgums, touch_ghosts
 from game.settings import FPS, LEVELS
 from maze.builder import build_maze, get_level_seed
-from maze.pacgums import Pacgum, place_pacgums
+from maze.pacgums import place_pacgums
 from ui.buttons import Action
 
 
@@ -34,9 +34,6 @@ class Session:
         self.cheats = cheats
         self.status = Status.PLAYING
         self.timer_tick = 0
-        # What was eaten in the last frame, to play the sounds
-        self.eaten_pacgum: Pacgum | None = None
-        self.ate_ghost = False
         self.start_level(0, config["lives"], 0)
 
     def start_level(self, index: int, lives: int, score: int) -> None:
@@ -68,17 +65,15 @@ class Session:
 
     def update(self) -> None:
         """Play one frame."""
-        self.ate_ghost = False
         self.move_everyone()
-        self.eaten_pacgum = eat_pacgums(self.player, self.pacgums,
-                                        self.ghosts)
+        eat_pacgums(self.player, self.pacgums, self.ghosts)
         if all(pacgum.eaten for pacgum in self.pacgums):
             self.next_level()
             return
 
-        self.ate_ghost = touch_ghosts(self.player, self.ghosts,
-                                      self.config["points_per_ghost"],
-                                      Action.INVINCIBLE in self.cheats)
+        touch_ghosts(self.player, self.ghosts,
+                     self.config["points_per_ghost"],
+                     Action.INVINCIBLE in self.cheats)
         self.update_timer()
         if self.player.lives <= 0 or self.time_left <= 0:
             self.status = Status.LOST
