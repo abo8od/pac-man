@@ -16,7 +16,7 @@ CONTROLS
 
 GHOSTS
   Touching a ghost costs a life, and all the ghosts go back to their
-  corners. The super-pacgums (the green cans in the 4 corners)
+  corners. The super-pacgums (the green bottles in the 4 corners)
   turn the ghosts blue for a few seconds: eat them for extra points.
 
 CHEATS
