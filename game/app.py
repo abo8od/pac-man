@@ -39,19 +39,6 @@ class State(Enum):
     CLOSED = auto()
 
 
-def open_window() -> pygame.Surface:
-    """Open the window, in full screen if the monitor is too small.
-
-    Returns:
-        The surface to draw on. It is always 1920x1080: on a small
-        monitor, pygame shrinks the picture and adapts the mouse.
-    """
-    width, height = pygame.display.get_desktop_sizes()[0]
-    is_small = width <= SCREEN_WIDTH or height <= SCREEN_HEIGHT
-    flags = pygame.FULLSCREEN | pygame.SCALED if is_small else 0
-    return pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), flags)
-
-
 class App:
     """Shows the right screen and reacts to the player."""
 
@@ -63,7 +50,7 @@ class App:
         """
         self.config = config
         self.highscore_path = writable_path(config["highscore_filename"])
-        self.screen = open_window()
+        self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
         pygame.display.set_caption("Pac-Man")
 
         self.assets = Assets()

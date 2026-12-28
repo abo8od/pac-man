@@ -131,7 +131,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Ghosts:** one ghost hunts the player up to level 5, then two. Hunters use a breadth-first search to find the shortest path. The others move at random. Blue ghosts go to the cell farthest from the player. An eaten ghost becomes a green funnel ("المحقان"), runs to its corner, waits, then comes back. When the player loses a life, all the ghosts go back to their corners.
 - **Collisions:** they use the exact position between two cells, so what counts is what you see.
 - **Time limit:** when the time runs out, the game is over.
-- **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.
+- **Window:** the game is drawn at 1920x1080. It needs a monitor larger than that: otherwise, the edges of the picture are cut off.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` handles unexpected errors and displays a clear error message instead of exposing an unhandled traceback.
 - **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
 - **Pacgums:** a pacgum is a ka'ak bread called "كعك عويص من الي بفوش", and a super-pacgum is a larger bottle called "سوفين". The instructions screen shows both names. They are saved as images, because the game fonts have no Arabic letters.
