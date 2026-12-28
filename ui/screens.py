@@ -114,15 +114,22 @@ class InstructionsScreen(Screen):
         ])
 
     def draw(self) -> None:
-        """Draw the rules, then the arrow keys."""
+        """Draw the rules, the arrow keys and the names of the pacgums."""
         self.draw_base(has_panel=True)
         font = self.assets.rules_font
         for i, rule in enumerate(RULES):
             self.draw_text(rule, font, "white",
                            CENTER_X - 385, CENTER_Y - 480 + i * 46)
-        self.screen.blit(self.assets.arrows, (CENTER_X - 330, CENTER_Y + 5))
+        self.screen.blit(self.assets.arrows, (CENTER_X - 330, CENTER_Y - 25))
         self.draw_text("Move with the arrow keys or W A S D", font, "white",
-                       CENTER_X - 150, CENTER_Y + 65)
+                       CENTER_X - 150, CENTER_Y + 35)
+
+        names = [("Pacgum:", self.assets.pacgum_name),
+                 ("Super-pacgum:", self.assets.super_pacgum_name)]
+        for i, (label, image) in enumerate(names):
+            top = CENTER_Y + 137 + i * 54
+            self.draw_text(label, font, "white", CENTER_X - 330, top + 8)
+            self.screen.blit(image, (CENTER_X - 130, top))
 
 
 class HighscoresScreen(Screen):

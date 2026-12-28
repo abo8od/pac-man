@@ -5,7 +5,7 @@ START
   Open the "Pac-Man" program in this folder.
 
 GOAL
-  Eat every pacgum to clear a level. Clear the 10 levels to win.
+  Eat every pacgum (the ka'ak bread) to clear a level. Clear the 10 levels to win.
   You lose when you have no lives left or when the time runs out.
 
 CONTROLS
@@ -16,7 +16,7 @@ CONTROLS
 
 GHOSTS
   Touching a ghost costs a life, and all the ghosts go back to their
-  corners. The large pacgums in the 4 corners
+  corners. The super-pacgums (the green cans in the 4 corners)
   turn the ghosts blue for a few seconds: eat them for extra points.
 
 CHEATS

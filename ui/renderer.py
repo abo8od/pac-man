@@ -13,7 +13,6 @@ from ui.assets import Assets
 # dark edge, sandstone, light line. Each one is (color, half thickness).
 WALL_LAYERS = [((74, 34, 20), 5), ((190, 108, 68), 3), ((238, 178, 126), 1)]
 FLOOR_COLOR = (24, 13, 10)
-PACGUM_COLOR = (255, 214, 120)
 SPRITE_MARGIN = 5  # space between a cell's edge and its 30-pixel image
 MAZE_TOP = SCREEN_HEIGHT // 2 - 300
 
@@ -112,11 +111,13 @@ class LevelRenderer:
         """
         for pacgum in pacgums:
             if not pacgum.eaten:
+                image = (self.assets.super_pacgum
+                         if isinstance(pacgum, SuperPacgum)
+                         else self.assets.pacgum)
                 left, top = self.to_pixels(*pacgum.position)
-                center = (left + CELL_SIZE // 2, top + CELL_SIZE // 2)
-                radius = 6 if isinstance(pacgum, SuperPacgum) else 3
-                pygame.draw.circle(self.screen, PACGUM_COLOR, center,
-                                   radius)
+                self.screen.blit(
+                    image, (left + (CELL_SIZE - image.get_width()) // 2,
+                            top + (CELL_SIZE - image.get_height()) // 2))
 
     def draw_player(self, player: Player) -> None:
         """Draw the player, facing the way it moves.

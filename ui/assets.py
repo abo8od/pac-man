@@ -109,8 +109,10 @@ class Assets:
         self.blue_ghost = load_image("ghosts/blue_ghost.png")
         self.eyes = load_image("ghosts/eyes.png")
 
-        # Maze: one block of the "42" logo
+        # Maze: one block of the "42" logo, and what the player eats
         self.stone = load_image("maze/stone.png").convert()
+        self.pacgum = load_image("maze/pacgum.png")
+        self.super_pacgum = load_image("maze/super_pacgum.png")
 
         # Menus and screens
         self.background = load_image("menu/game_background.png").convert()
@@ -121,6 +123,9 @@ class Assets:
         self.purple_button = load_image("menu/purple_button.png")
         self.green_button = load_image("menu/green_button.png")
         self.arrows = load_image("menu/arrows.png")
+        # Arabic names, saved as images because the fonts have no Arabic
+        self.pacgum_name = load_image("menu/pacgum_name.png")
+        self.super_pacgum_name = load_image("menu/super_pacgum_name.png")
         self.heart = load_image("menu/heart.png")
         self.game_over = load_image("menu/game_over.png")
         self.you_win = load_image("menu/you_win.png")

@@ -134,6 +134,7 @@ MazeGenerator(size=size, perfect=False, seed=seed).maze
 - **Window:** the game is drawn at 1920x1080. On a monitor of that size or smaller, it opens in full screen and pygame shrinks the picture to fit.
 - **Errors:** each part handles its own errors with a clear message. `pac-man.py` handles unexpected errors and displays a clear error message instead of exposing an unhandled traceback.
 - **Images:** they are saved at the size they are drawn, and loaded once at startup. The player has only 3 images, all facing right. `turn_image` in `ui/assets.py` copies their pixels to new places to make the other directions.
+- **Pacgums:** a pacgum is a ka'ak bread called "كعك عويص من الي بفوش", and a super-pacgum is a larger can called "سوفون". The instructions screen shows both names. They are saved as images, because the game fonts have no Arabic letters.
 
 ## General Software Architecture
 
@@ -198,7 +199,7 @@ All the documents are in [project_management/](project_management/):
 - [Breadth-first search](https://en.wikipedia.org/wiki/Breadth-first_search): how the hunters find the player
 - [The Pac-Man Dossier](https://pacman.holenet.info/): how the arcade game works
 
-The fonts are Comfortaa and Montserrat. Their licenses are in `assets/fonts/`.
+The fonts are Comfortaa and Montserrat. Their licenses are in `assets/fonts/`. The Arabic names were drawn with the Lalezar font (SIL Open Font License).
 
 ### How AI was used
 
